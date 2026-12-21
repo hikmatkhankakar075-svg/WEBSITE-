@@ -3,235 +3,166 @@
 <html lang="ur" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WE Website - آن لائن مارکیٹ</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WE MARKET — آن لائن مارکیٹ</title>
 <style>
+:root{--orange:#f57224;--dark:#252525;--muted:#777;--bg:#f5f6f8;--line:#e8e8e8}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f5f5f5;color:#222}
-button,input,textarea{font-family:inherit}
-button{border:0;border-radius:7px;padding:11px 16px;background:#f57224;color:white;font-size:14px;cursor:pointer}
-button:disabled{opacity:.5;cursor:not-allowed}
-.secondary{background:#eef0f3;color:#333}
-.danger{background:#d93636}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--dark)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0;border-radius:9px;padding:11px 16px;background:var(--orange);color:white}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:9px;background:white;margin:6px 0}
+header{background:#fff;padding:14px 5%;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 2px 8px #0001;position:sticky;top:0;z-index:5}
+.logo{font-size:23px;font-weight:bold;color:var(--orange)}
+nav{display:flex;gap:7px;flex-wrap:wrap}
+nav button{padding:9px 12px}
+main{max-width:1100px;margin:auto;padding:18px}
+.panel{background:white;padding:18px;border-radius:14px;margin:14px 0;box-shadow:0 2px 10px #00000008}
+h2{font-size:20px;margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px}
+.product,.business,.post{border:1px solid var(--line);border-radius:12px;padding:11px;background:#fff}
+.product img,.post img{width:100%;height:140px;object-fit:cover;border-radius:9px;background:#eee}
+.price{color:var(--orange);font-size:18px;font-weight:bold}
+.muted{color:var(--muted);font-size:13px}
 .hidden{display:none!important}
-header{background:#fff;padding:13px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;box-shadow:0 2px 8px #0000000c}
-.logo{font-size:27px;font-weight:bold;color:#f57224}
-.logo small{display:block;font-size:12px;color:#777;font-weight:normal}
-.header-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.container{max-width:1200px;margin:20px auto;padding:0 14px}
-.auth-screen{min-height:100vh;background:linear-gradient(135deg,#fff4e9,#f5f5f5);display:flex;align-items:center;justify-content:center;padding:20px}
-.auth-card{width:100%;max-width:430px;background:#fff;border-radius:17px;padding:28px;box-shadow:0 8px 35px #00000012}
-.auth-logo{text-align:center;font-size:34px;color:#f57224;font-weight:bold;margin-bottom:5px}
-.auth-sub{text-align:center;color:#777;margin:0 0 22px}
-input,textarea{width:100%;padding:13px;margin:7px 0 14px;border:1px solid #ddd;border-radius:8px;font-size:15px;background:#fff}
-textarea{min-height:75px}
-label{font-size:14px;font-weight:bold}
-.auth-card button{width:100%;margin-top:7px}
-.auth-switch{display:flex;gap:8px;margin-top:12px}
-.auth-switch button{flex:1}
-.message{padding:12px;border-radius:8px;margin:12px 0;display:none;line-height:1.6}
-.hero{background:linear-gradient(110deg,#f57224,#ff9b43);color:white;padding:25px;border-radius:13px;margin-bottom:18px}
-.hero h2{margin:0 0 8px;font-size:25px}
-.hero p{margin:0;line-height:1.7}
-.search-area{background:#fff;padding:14px;border-radius:12px;margin:15px 0;display:flex;gap:9px}
-.search-area input{margin:0}
-.section{background:#fff;padding:17px;border-radius:12px;margin:16px 0}
-.section h2{font-size:20px;margin:0 0 15px}
-.categories{display:flex;gap:9px;overflow-x:auto;padding:5px 0 12px}
-.category-btn{white-space:nowrap;background:#f2f2f2;color:#333}
-.category-btn.active{background:#f57224;color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:13px}
-.product-card,.shop-card{background:white;border:1px solid #eee;border-radius:10px;overflow:hidden;min-width:0}
-.product-card{transition:transform .15s}
-.product-card:hover{transform:translateY(-2px)}
-.product-image{width:100%;height:165px;object-fit:contain;background:#fafafa;display:block}
-.product-info{padding:11px}
-.product-info h3{font-size:15px;line-height:1.5;margin:0 0 6px;min-height:42px}
-.price{font-size:19px;font-weight:bold;color:#f57224;margin:8px 0}
-.small{font-size:12px;color:#777;line-height:1.7}
-.product-info button{width:100%;margin-top:8px}
-.shop-card{padding:14px}
-.shop-card h3{margin:0 0 8px;font-size:16px}
-.panel{background:#fff;padding:18px;border-radius:12px;margin:16px 0}
-.panel h2{margin-top:0}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.preview{max-width:150px;max-height:130px;object-fit:contain;display:none;margin:5px 0 12px;border-radius:8px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-footer{text-align:center;padding:25px;color:#888}
-hr{border:0;border-top:1px solid #eee;margin:18px 0}
-@media(max-width:600px){
- header{padding:12px}
- .container{margin:12px auto}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
- .product-image{height:135px}
- .product-info{padding:9px}
- .product-info h3{font-size:14px}
- .form-row{grid-template-columns:1fr}
- .hero h2{font-size:21px}
-}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row>*{flex:1}
+.small{font-size:12px}
+.chatbox{height:250px;overflow:auto;border:1px solid #ddd;border-radius:10px;padding:10px;margin:10px 0}
+.msg{background:#f1f1f1;padding:9px;border-radius:9px;margin:6px 0;max-width:85%}
+.mine{background:#fff0e6;margin-right:auto}
+footer{text-align:center;padding:25px;color:#777}
+@media(max-width:600px){header{align-items:flex-start;flex-direction:column}main{padding:10px}.panel{padding:13px}}
 </style>
 </head>
-
 <body>
+<header>
+ <div class="logo">WE MARKET</div>
+ <nav>
+  <button onclick="showPage('home')">ہوم</button>
+  <button onclick="showPage('businesses')">دکانیں / کمپنیاں</button>
+  <button onclick="showPage('posts')">تازہ خبریں</button>
+  <button onclick="showPage('account')">میرا اکاؤنٹ</button>
+  <button onclick="logout()">لاگ آؤٹ</button>
+ </nav>
+</header>
+<main>
+<section id="authPage" class="panel">
+ <h2>WE MARKET میں خوش آمدید</h2>
+ <div id="signupBox">
+  <h3>نیا اکاؤنٹ بنائیں</h3>
+  <input id="regName" placeholder="آپ کا نام">
+  <input id="regEmail" type="email" placeholder="ای میل">
+  <input id="regPassword" type="password" placeholder="پاس ورڈ">
+  <label>اکاؤنٹ کی قسم</label>
+  <select id="regRole">
+   <option value="customer">کسٹمر</option>
+   <option value="shop">دکان</option>
+   <option value="company">کمپنی</option>
+  </select>
+  <button onclick="signup()">اکاؤنٹ بنائیں</button>
+  <p class="muted">پہلے سے اکاؤنٹ ہے؟ <a href="#" onclick="toggleAuth(false)">لاگ اِن کریں</a></p>
+ </div>
+ <div id="loginBox" class="hidden">
+  <h3>لاگ اِن</h3>
+  <input id="loginEmail" type="email" placeholder="ای میل">
+  <input id="loginPassword" type="password" placeholder="پاس ورڈ">
+  <button onclick="login()">لاگ اِن کریں</button>
+  <p class="muted">نیا اکاؤنٹ؟ <a href="#" onclick="toggleAuth(true)">یہاں بنائیں</a></p>
+ </div>
+ <p id="authMessage" class="muted"></p>
+</section>
 
-<!-- LOGIN / SIGN UP: لاگ اِن ہونے تک یہی اسکرین نظر آئے گی -->
-<section id="authScreen" class="auth-screen">
- <div class="auth-card">
-  <div class="auth-logo">WE MARKET</div>
-  <p class="auth-sub">پاکستان کی آن لائن دکانوں کی مارکیٹ</p>
-  <div id="authMessage" class="message"></div>
-
-  <div id="loginForm">
-   <h2 style="text-align:center">اپنے اکاؤنٹ میں داخل ہوں</h2>
-   <label>ای میل</label>
-   <input id="email" type="email" placeholder="اپنی ای میل لکھیں">
-   <label>پاس ورڈ</label>
-   <input id="password" type="password" placeholder="اپنا پاس ورڈ لکھیں">
-   <button id="loginBtn" onclick="login()">لاگ اِن کریں</button>
-   <div class="auth-switch">
-    <button class="secondary" onclick="showSignup()">نیا اکاؤنٹ بنائیں</button>
-   </div>
-  </div>
-
-  <div id="signupForm" class="hidden">
-   <h2 style="text-align:center">نیا اکاؤنٹ بنائیں</h2>
-   <label>ای میل</label>
-   <input id="signupEmail" type="email" placeholder="اپنی ای میل لکھیں">
-   <label>پاس ورڈ</label>
-   <input id="signupPassword" type="password" placeholder="کم از کم 6 حروف">
-   <button id="signupBtn" onclick="signup()">اکاؤنٹ بنائیں</button>
-   <div class="auth-switch">
-    <button class="secondary" onclick="showLogin()">پہلے سے اکاؤنٹ ہے؟ لاگ اِن</button>
-   </div>
-  </div>
+<section id="homePage" class="hidden">
+ <div class="panel">
+  <h2>WE MARKET — تمام مصنوعات</h2>
+  <input id="searchInput" placeholder="پروڈکٹ تلاش کریں..." oninput="renderProducts()">
+  <div id="homeProducts" class="grid"></div>
  </div>
 </section>
 
-<!-- اصل ویب سائٹ -->
-<div id="appScreen" class="hidden">
-
-<header>
- <div class="logo">WE MARKET
-  <small>پاکستان کی آن لائن مارکیٹ</small>
+<section id="businessesPage" class="hidden">
+ <div class="panel">
+  <h2>تمام دکانیں اور کمپنیاں</h2>
+  <div id="businessList" class="grid"></div>
  </div>
- <div class="header-actions">
-  <span id="userEmail" class="small"></span>
-  <button class="secondary" onclick="goToShop()">میری دکان</button>
-  <button class="secondary" onclick="logout()">لاگ آؤٹ</button>
+ <div id="businessDetail" class="panel hidden"></div>
+</section>
+
+<section id="accountPage" class="hidden">
+ <div class="panel">
+  <h2>میرا اکاؤنٹ</h2>
+  <div id="profileInfo"></div>
  </div>
-</header>
-
-<main class="container">
-
- <section class="hero">
-  <h2>WE مارکیٹ میں خوش آمدید!</h2>
-  <p>مختلف دکانوں کی مصنوعات ایک جگہ تلاش کریں اور اپنی پسند کی چیز آرڈر کریں۔</p>
- </section>
-
- <div id="message" class="message"></div>
-
- <div class="search-area">
-  <input id="searchInput" type="search" placeholder="پروڈکٹ یا برانڈ تلاش کریں...">
-  <button onclick="renderProducts()">تلاش کریں</button>
+ <div id="businessForm" class="panel hidden">
+  <h2>اپنا کاروبار بنائیں</h2>
+  <input id="bizName" placeholder="دکان / کمپنی کا نام">
+  <input id="bizPhone" placeholder="فون نمبر">
+  <input id="bizWhatsApp" placeholder="واٹس ایپ نمبر (اختیاری)">
+  <input id="bizAddress" placeholder="مکمل پتہ">
+  <input id="bizCategory" placeholder="کاروبار کی قسم">
+  <button onclick="createBusiness()">کاروبار محفوظ کریں</button>
+  <p id="bizMessage" class="muted"></p>
  </div>
-
- <section class="section">
-  <h2>کیٹیگریز</h2>
-  <div id="categories" class="categories">
-   <button class="category-btn active" onclick="chooseCategory('سب')">سب</button>
-   <button class="category-btn" onclick="chooseCategory('سینیٹری')">سینیٹری</button>
-   <button class="category-btn" onclick="chooseCategory('الیکٹرک')">الیکٹرک</button>
-   <button class="category-btn" onclick="chooseCategory('ہارڈویئر')">ہارڈویئر</button>
-   <button class="category-btn" onclick="chooseCategory('دیگر')">دیگر</button>
-  </div>
- </section>
-
- <section class="section">
-  <h2>تمام دکانیں</h2>
-  <div id="shopsList" class="grid">
-   <p class="small">دکانیں لوڈ ہو رہی ہیں...</p>
-  </div>
- </section>
-
- <section class="section">
-  <h2>تمام مصنوعات</h2>
-  <div id="productsList" class="grid">
-   <p class="small">مصنوعات لوڈ ہو رہی ہیں...</p>
-  </div>
- </section>
-
- <section id="shopPanel" class="panel">
-  <h2>میری دکان</h2>
-  <div id="shopStatus" class="small">دکان کی معلومات لوڈ ہو رہی ہیں...</div>
-
-  <div id="shopForm">
-   <label>دکان کا نام</label>
-   <input id="shopName" placeholder="مثلاً احمد الیکٹرک اسٹور">
-   <label>فون نمبر</label>
-   <input id="shopPhone" type="tel" placeholder="03xxxxxxxxx">
-   <label>شہر / علاقہ</label>
-   <input id="shopAddress" placeholder="مثلاً کراچی، گلستانِ جوہر">
-   <label>دکان کی قسم</label>
-   <input id="shopCategory" placeholder="مثلاً الیکٹرک، سینیٹری، ہارڈویئر">
-   <button onclick="createShop()">میری دکان بنائیں</button>
-  </div>
- </section>
-
- <section id="productPanel" class="panel hidden">
-  <h2>اپنی مصنوعات شامل کریں</h2>
-
-  <label>پروڈکٹ کا نام</label>
-  <input id="productName" placeholder="مثلاً PVC پائپ">
-
-  <div class="form-row">
-   <div>
-    <label>قیمت (روپے)</label>
-    <input id="productPrice" type="number" min="1" placeholder="مثلاً 1200">
-   </div>
-   <div>
-    <label>برانڈ</label>
-    <input id="productBrand" placeholder="برانڈ کا نام">
-   </div>
-  </div>
-
-  <label>تفصیل</label>
-  <textarea id="productDesc" placeholder="پروڈکٹ کی تفصیل"></textarea>
-
+ <div id="productForm" class="panel hidden">
+  <h2>نئی پروڈکٹ شامل کریں</h2>
+  <input id="prodName" placeholder="پروڈکٹ کا نام">
+  <input id="prodBrand" placeholder="برانڈ">
+  <input id="prodPrice" type="number" placeholder="قیمت">
+  <input id="prodDiscount" type="number" placeholder="ڈسکاؤنٹ (اختیاری)">
+  <textarea id="prodDesc" placeholder="تفصیل"></textarea>
   <label>پروڈکٹ کی تصویر</label>
-  <input id="productImage" type="file" accept="image/*">
-  <img id="imagePreview" class="preview" alt="تصویر کا نمونہ">
-  <p class="small">تصویر منتخب کریں۔ تصویر Cloudinary پر اپلوڈ ہوگی اور اس کا لنک Firebase میں محفوظ ہوگا۔ زیادہ سے زیادہ سائز 5MB ہے۔</p>
-
-  <button id="addProductBtn" onclick="addProduct()">تصویر اور پروڈکٹ محفوظ کریں</button>
-
-  <hr>
-  <h3>میری مصنوعات</h3>
+  <input id="prodImage" type="file" accept="image/*">
+  <button onclick="addProduct()">پروڈکٹ محفوظ کریں</button>
+  <p id="prodMessage" class="muted"></p>
+ </div>
+ <div id="myProductsBox" class="panel hidden">
+  <h2>میری پروڈکٹس</h2>
   <div id="myProducts" class="grid"></div>
- </section>
+ </div>
+ <div id="postForm" class="panel hidden">
+  <h2>کاروباری خبر / قیمت کی اپڈیٹ</h2>
+  <input id="postTitle" placeholder="عنوان">
+  <select id="postType">
+   <option value="up">قیمت میں اضافہ</option>
+   <option value="down">قیمت میں کمی</option>
+   <option value="same">قیمت برقرار</option>
+   <option value="new">نئی پروڈکٹ / خبر</option>
+  </select>
+  <textarea id="postDesc" placeholder="تفصیل لکھیں"></textarea>
+  <label>تصویر (اختیاری)</label>
+  <input id="postImage" type="file" accept="image/*">
+  <button onclick="addPost()">خبر شائع کریں</button>
+  <p id="postMessage" class="muted"></p>
+ </div>
+ <div class="panel">
+  <h2>میرے آرڈرز</h2>
+  <div id="myOrders"></div>
+ </div>
+</section>
 
- <section id="ordersPanel" class="panel hidden">
-  <h2>میری دکان کے آرڈرز</h2>
-  <div id="ordersList" class="grid"></div>
- </section>
+<section id="postsPage" class="hidden">
+ <div class="panel">
+  <h2>تازہ کاروباری خبریں</h2>
+  <div id="postsList"></div>
+ </div>
+</section>
 
+<section id="chatPage" class="panel hidden">
+ <h2>کسٹمر چیٹ</h2>
+ <div id="chatMessages" class="chatbox"></div>
+ <div class="row">
+  <input id="chatText" placeholder="پیغام لکھیں">
+  <button onclick="sendMessage()">بھیجیں</button>
+ </div>
+</section>
 </main>
-
-<footer>WE MARKET © 2026 — آپ کی آن لائن مارکیٹ</footer>
-</div>
+<footer>WE MARKET — خرید و فروخت کا آسان پلیٹ فارم</footer>
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-
-import {
- getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,
- signOut,onAuthStateChanged,setPersistence,browserLocalPersistence
-} from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-
-import {
- getFirestore,collection,addDoc,getDocs,query,where,
- doc,updateDoc,deleteDoc,serverTimestamp,onSnapshot
-} from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+import {getFirestore,collection,addDoc,getDocs,doc,getDoc,setDoc,query,where,orderBy,serverTimestamp,onSnapshot,updateDoc} from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
 const firebaseConfig={
  apiKey:"AIzaSyCqaDJE3ZLvOP59hnjaA0Zy4KpglutvSBI",
@@ -242,576 +173,224 @@ const firebaseConfig={
  appId:"1:523904668653:web:fd682f5a94d89553274de4",
  measurementId:"G-HM5G89KQNG"
 };
-
-// Cloudinary settings
-const CLOUD_NAME="mnlumxj6";
-const UPLOAD_PRESET="we_products";
-
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getFirestore(app);
 
-await setPersistence(auth,browserLocalPersistence);
-
-let currentUser=null;
-let myShop=null;
-let allProducts=[];
-let selectedCategory="سب";
-
-let stopProducts=null;
-let stopShops=null;
-let stopMyProducts=null;
-let stopOrders=null;
+const CLOUD_NAME="mnlumxj6";
+const UPLOAD_PRESET="we_products";
+let currentUser=null,userProfile=null,myBusiness=null,allProducts=[],allBusinesses=[],activeChat=null,unsubscribeChat=null;
 
 const $=id=>document.getElementById(id);
-const clean=v=>String(v||"").trim();
-const money=v=>Number(v||0).toLocaleString("en-PK");
-
-function showMessage(text,error=false){
- const box=$("message");
- box.textContent=text;
- box.style.display="block";
- box.style.background=error?"#ffe7e7":"#e3f6eb";
- box.style.color=error?"#a32222":"#17633c";
-}
-
-function authMessage(text,error=false){
- const box=$("authMessage");
- box.textContent=text;
- box.style.display="block";
- box.style.background=error?"#ffe7e7":"#e3f6eb";
- box.style.color=error?"#a32222":"#17633c";
-}
-
-window.showSignup=()=>{
- $("loginForm").classList.add("hidden");
- $("signupForm").classList.remove("hidden");
- $("authMessage").style.display="none";
+function msg(id,text){$(id).textContent=text}
+function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+window.toggleAuth=(signup)=>{$("signupBox").classList.toggle("hidden",!signup);$("loginBox").classList.toggle("hidden",signup);msg("authMessage","")};
+window.showPage=(page)=>{
+ ["home","businesses","account","posts"].forEach(p=>$(p+"Page").classList.add("hidden"));
+ $(page+"Page").classList.remove("hidden");
+ if(page==="home")loadProducts();
+ if(page==="businesses")loadBusinesses();
+ if(page==="posts")loadPosts();
+ if(page==="account")loadAccount();
 };
-
-window.showLogin=()=>{
- $("signupForm").classList.add("hidden");
- $("loginForm").classList.remove("hidden");
- $("authMessage").style.display="none";
-};
+function showAuth(){ $("authPage").classList.remove("hidden");["home","businesses","account","posts","chatPage"].forEach(p=>$(p+"Page")?.classList.add("hidden"))}
+function showApp(){ $("authPage").classList.add("hidden");showPage("home")}
 
 window.signup=async()=>{
- const email=clean($("signupEmail").value);
- const password=$("signupPassword").value;
- if(!email||password.length<6){
-  authMessage("درست ای میل اور کم از کم 6 حروف کا پاس ورڈ لکھیں۔",true);
-  return;
- }
- $("signupBtn").disabled=true;
  try{
-  await createUserWithEmailAndPassword(auth,email,password);
-  authMessage("آپ کا اکاؤنٹ بن گیا!");
- }catch(e){
-  authMessage("اکاؤنٹ نہیں بن سکا: "+e.message,true);
- }finally{$("signupBtn").disabled=false}
+  const name=$("regName").value.trim(),email=$("regEmail").value.trim(),password=$("regPassword").value,role=$("regRole").value;
+  if(!name||!email||password.length<6)throw Error("نام، ای میل اور کم از کم 6 حروف کا پاس ورڈ درج کریں۔");
+  const cred=await createUserWithEmailAndPassword(auth,email,password);
+  await setDoc(doc(db,"users",cred.user.uid),{uid:cred.user.uid,email,name,role,createdAt:serverTimestamp()});
+  msg("authMessage","اکاؤنٹ بن گیا ہے۔");
+ }catch(e){msg("authMessage",e.message)}
 };
-
 window.login=async()=>{
- const email=clean($("email").value);
- const password=$("password").value;
- if(!email||!password){
-  authMessage("ای میل اور پاس ورڈ لکھیں۔",true);
-  return;
- }
- $("loginBtn").disabled=true;
- try{
-  await signInWithEmailAndPassword(auth,email,password);
-  authMessage("آپ لاگ اِن ہو گئے!");
- }catch(e){
-  authMessage("لاگ اِن نہیں ہوا: "+e.message,true);
- }finally{$("loginBtn").disabled=false}
+ try{await signInWithEmailAndPassword(auth,$("loginEmail").value.trim(),$("loginPassword").value);msg("authMessage","لاگ اِن کامیاب")}
+ catch(e){msg("authMessage",e.message)}
 };
-
-window.logout=async()=>{
- try{await signOut(auth)}
- catch(e){showMessage("لاگ آؤٹ نہیں ہوا: "+e.message,true)}
-};
-
-window.goToShop=()=>{
- $("shopPanel").scrollIntoView({behavior:"smooth"});
-};
-
-async function loadMyShop(){
- if(!currentUser)return;
-
- const q=query(collection(db,"shops"),where("ownerUid","==",currentUser.uid));
- const snap=await getDocs(q);
-
- myShop=snap.empty?null:{id:snap.docs[0].id,...snap.docs[0].data()};
-
- if(myShop){
-  $("shopStatus").textContent="آپ کی دکان: "+myShop.name;
-  $("shopForm").classList.add("hidden");
-  $("productPanel").classList.remove("hidden");
-  $("ordersPanel").classList.remove("hidden");
-  watchMyProducts();
-  watchOrders();
- }else{
-  $("shopStatus").textContent="ابھی آپ نے اپنی دکان نہیں بنائی۔";
-  $("shopForm").classList.remove("hidden");
-  $("productPanel").classList.add("hidden");
-  $("ordersPanel").classList.add("hidden");
- }
-}
-
-window.createShop=async()=>{
- if(!currentUser)return showMessage("پہلے لاگ اِن کریں۔",true);
-
- const name=clean($("shopName").value);
- const phone=clean($("shopPhone").value);
- const address=clean($("shopAddress").value);
- const category=clean($("shopCategory").value);
-
- if(!name||!phone||!address){
-  showMessage("دکان کا نام، فون اور پتہ ضروری ہیں۔",true);
-  return;
- }
-
- try{
-  await addDoc(collection(db,"shops"),{
-   name,phone,address,category,
-   ownerUid:currentUser.uid,
-   createdAt:serverTimestamp()
-  });
-  showMessage("آپ کی دکان بن گئی!");
-  await loadMyShop();
- }catch(e){
-  showMessage("دکان محفوظ نہیں ہوئی: "+e.message,true);
- }
-};
-
-// تصویر کا نمونہ
-$("productImage").addEventListener("change",()=>{
- const file=$("productImage").files[0];
- const preview=$("imagePreview");
-
- if(!file){
-  preview.style.display="none";
-  return;
- }
-
- if(!file.type.startsWith("image/")){
-  showMessage("براہِ کرم تصویر منتخب کریں۔",true);
-  $("productImage").value="";
-  preview.style.display="none";
-  return;
- }
-
- if(file.size>5*1024*1024){
-  showMessage("تصویر 5MB سے چھوٹی ہونی چاہیے۔",true);
-  $("productImage").value="";
-  preview.style.display="none";
-  return;
- }
-
- preview.src=URL.createObjectURL(file);
- preview.style.display="block";
-});
-
-// Cloudinary پر تصویر اپلوڈ
-async function uploadProductImage(file){
- const formData=new FormData();
- formData.append("file",file);
- formData.append("upload_preset",UPLOAD_PRESET);
-
- const response=await fetch(
-  `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`,
-  {method:"POST",body:formData}
- );
-
- const result=await response.json();
-
- if(!response.ok){
-  throw new Error(result.error?.message||"تصویر اپلوڈ نہیں ہوئی۔");
- }
-
- if(!result.secure_url){
-  throw new Error("تصویر کا لنک نہیں ملا۔");
- }
-
- return result.secure_url;
-}
-
-window.addProduct=async()=>{
- if(!currentUser||!myShop){
-  showMessage("پہلے اپنی دکان بنائیں۔",true);
-  return;
- }
-
- const name=clean($("productName").value);
- const price=Number($("productPrice").value);
- const brand=clean($("productBrand").value);
- const desc=clean($("productDesc").value);
- const file=$("productImage").files[0];
-
- if(!name||!Number.isFinite(price)||price<=0){
-  showMessage("پروڈکٹ کا نام اور درست قیمت لکھیں۔",true);
-  return;
- }
-
- if(!file){
-  showMessage("پروڈکٹ کی تصویر منتخب کریں۔",true);
-  return;
- }
-
- if(!file.type.startsWith("image/")||file.size>5*1024*1024){
-  showMessage("درست تصویر منتخب کریں جو 5MB سے بڑی نہ ہو۔",true);
-  return;
- }
-
- const btn=$("addProductBtn");
- btn.disabled=true;
- btn.textContent="تصویر اپلوڈ ہو رہی ہے...";
-
- try{
-  const imageUrl=await uploadProductImage(file);
-
-  btn.textContent="Firebase میں محفوظ ہو رہا ہے...";
-
-  await addDoc(collection(db,"products"),{
-   name,price,brand,desc,
-   image:imageUrl,
-   shopId:myShop.id,
-   shopName:myShop.name,
-   ownerUid:currentUser.uid,
-   active:true,
-   createdAt:serverTimestamp()
-  });
-
-  $("productName").value="";
-  $("productPrice").value="";
-  $("productBrand").value="";
-  $("productDesc").value="";
-  $("productImage").value="";
-  $("imagePreview").style.display="none";
-
-  showMessage("پروڈکٹ اور تصویر کامیابی سے محفوظ ہوگئے!");
- }catch(e){
-  showMessage("پروڈکٹ محفوظ نہیں ہوئی: "+e.message,true);
- }finally{
-  btn.disabled=false;
-  btn.textContent="تصویر اور پروڈکٹ محفوظ کریں";
- }
-};
-
-window.changePrice=async(id,oldPrice)=>{
- const value=prompt("نئی قیمت روپے میں لکھیں:",oldPrice);
- if(value===null)return;
- const price=Number(value);
-
- if(!Number.isFinite(price)||price<=0){
-  showMessage("درست قیمت لکھیں۔",true);
-  return;
- }
-
- try{
-  await updateDoc(doc(db,"products",id),{price});
-  showMessage("قیمت تبدیل ہوگئی!");
- }catch(e){showMessage("قیمت تبدیل نہیں ہوئی: "+e.message,true)}
-};
-
-window.removeProduct=async(id)=>{
- if(!confirm("کیا آپ یہ پروڈکٹ حذف کرنا چاہتے ہیں؟"))return;
- try{
-  await deleteDoc(doc(db,"products",id));
-  showMessage("پروڈکٹ حذف ہوگئی۔");
- }catch(e){showMessage("پروڈکٹ حذف نہیں ہوئی: "+e.message,true)}
-};
-
-window.placeOrder=async(productId,p,qty)=>{
- if(!currentUser){
-  showMessage("آرڈر دینے کے لیے لاگ اِن کریں۔",true);
-  return;
- }
- if(currentUser.uid===p.ownerUid){
-  showMessage("آپ اپنی ہی دکان سے آرڈر نہیں دے سکتے۔",true);
-  return;
- }
-
- const quantity=Number(qty||prompt("کتنی تعداد چاہیے؟","1"));
- if(!Number.isInteger(quantity)||quantity<1)return;
-
- const phone=prompt("اپنا رابطہ فون نمبر لکھیں:");
- if(!phone||!clean(phone))return;
-
- try{
-  await addDoc(collection(db,"orders"),{
-   productId,productName:p.name,price:p.price,
-   qty:quantity,total:p.price*quantity,
-   shopId:p.shopId,shopName:p.shopName,
-   shopOwnerUid:p.ownerUid,
-   buyerUid:currentUser.uid,
-   buyerEmail:currentUser.email,
-   phone:clean(phone),
-   status:"pending",
-   createdAt:serverTimestamp()
-  });
-  showMessage("آپ کا آرڈر دکان پر بھیج دیا گیا!");
- }catch(e){showMessage("آرڈر نہیں بھیجا جا سکا: "+e.message,true)}
-};
-
-function addProductImage(card,url){
- if(!url)return;
- try{
-  const parsed=new URL(url);
-  if(parsed.protocol!=="https:")return;
-  const img=document.createElement("img");
-  img.className="product-image";
-  img.src=parsed.href;
-  img.alt="پروڈکٹ کی تصویر";
-  img.loading="lazy";
-  img.onerror=()=>img.remove();
-  card.append(img);
- }catch(e){}
-}
-
-function makeProductCard(id,p,showOrder=true){
- const card=document.createElement("article");
- card.className="product-card";
-
- addProductImage(card,p.image);
-
- const info=document.createElement("div");
- info.className="product-info";
-
- const title=document.createElement("h3");
- title.textContent=p.name||"بغیر نام";
-
- const shop=document.createElement("div");
- shop.className="small";
- shop.textContent="دکان: "+(p.shopName||"نامعلوم");
-
- const price=document.createElement("div");
- price.className="price";
- price.textContent="Rs. "+money(p.price);
-
- const brand=document.createElement("div");
- brand.className="small";
- brand.textContent="برانڈ: "+(p.brand||"—");
-
- const desc=document.createElement("div");
- desc.className="small";
- desc.textContent=p.desc||"";
-
- info.append(title,shop,price,brand,desc);
-
- if(showOrder){
-  const btn=document.createElement("button");
-  btn.textContent="آرڈر دیں";
-  btn.onclick=()=>window.placeOrder(id,p);
-  info.append(btn);
- }
-
- card.append(info);
- return card;
-}
-
-window.chooseCategory=(category)=>{
- selectedCategory=category;
- document.querySelectorAll(".category-btn").forEach(btn=>{
-  btn.classList.toggle("active",btn.textContent===category);
- });
- renderProducts();
-};
-
-window.renderProducts=()=>{
- const box=$("productsList");
- box.innerHTML="";
-
- const search=clean($("searchInput").value).toLowerCase();
-
- const filtered=allProducts.filter(item=>{
-  const p=item.data;
-  const matchesSearch=
-   (p.name||"").toLowerCase().includes(search)||
-   (p.brand||"").toLowerCase().includes(search)||
-   (p.shopName||"").toLowerCase().includes(search);
-
-  const category=clean(p.category||"");
-  const matchesCategory=selectedCategory==="سب"||
-   category===selectedCategory||
-   (selectedCategory==="دیگر"&&!["سینیٹری","الیکٹرک","ہارڈویئر"].includes(category));
-
-  return p.active!==false&&matchesSearch&&matchesCategory;
- });
-
- if(!filtered.length){
-  box.innerHTML='<p class="small">اس تلاش میں کوئی پروڈکٹ نہیں ملی۔</p>';
-  return;
- }
-
- filtered.forEach(item=>{
-  box.append(makeProductCard(item.id,item.data,true));
- });
-};
-
-$("searchInput").addEventListener("input",renderProducts);
-
-function watchProducts(){
- if(stopProducts)stopProducts();
-
- stopProducts=onSnapshot(collection(db,"products"),snap=>{
-  allProducts=snap.docs.map(d=>({id:d.id,data:d.data()}));
-  renderProducts();
- },e=>showMessage("مصنوعات لوڈ نہیں ہوئیں: "+e.message,true));
-}
-
-function watchShops(){
- if(stopShops)stopShops();
-
- stopShops=onSnapshot(collection(db,"shops"),snap=>{
-  const box=$("shopsList");
-  box.innerHTML="";
-
-  if(snap.empty){
-   box.innerHTML='<p class="small">ابھی کوئی دکان موجود نہیں۔</p>';
-   return;
-  }
-
-  snap.forEach(d=>{
-   const s=d.data();
-   const card=document.createElement("div");
-   card.className="shop-card";
-
-   const title=document.createElement("h3");
-   title.textContent=s.name||"دکان";
-
-   const category=document.createElement("p");
-   category.className="small";
-   category.textContent=s.category||"عام دکان";
-
-   const address=document.createElement("p");
-   address.className="small";
-   address.textContent=s.address||"";
-
-   const phone=document.createElement("p");
-   phone.className="small";
-   phone.textContent=s.phone||"";
-
-   card.append(title,category,address,phone);
-   box.append(card);
-  });
- },e=>showMessage("دکانیں لوڈ نہیں ہوئیں: "+e.message,true));
-}
-
-function watchMyProducts(){
- if(stopMyProducts)stopMyProducts();
-
- const q=query(collection(db,"products"),where("ownerUid","==",currentUser.uid));
-
- stopMyProducts=onSnapshot(q,snap=>{
-  const box=$("myProducts");
-  box.innerHTML="";
-
-  if(snap.empty){
-   box.innerHTML='<p class="small">آپ نے ابھی کوئی پروڈکٹ شامل نہیں کی۔</p>';
-   return;
-  }
-
-  snap.forEach(d=>{
-   const p=d.data();
-   const card=document.createElement("div");
-   card.className="product-card";
-
-   addProductImage(card,p.image);
-
-   const info=document.createElement("div");
-   info.className="product-info";
-
-   const title=document.createElement("h3");
-   title.textContent=p.name||"پروڈکٹ";
-
-   const price=document.createElement("div");
-   price.className="price";
-   price.textContent="Rs. "+money(p.price);
-
-   const edit=document.createElement("button");
-   edit.textContent="قیمت تبدیل کریں";
-   edit.onclick=()=>window.changePrice(d.id,p.price);
-
-   const del=document.createElement("button");
-   del.textContent="حذف کریں";
-   del.className="danger";
-   del.style.marginTop="7px";
-   del.onclick=()=>window.removeProduct(d.id);
-
-   info.append(title,price,edit,del);
-   card.append(info);
-   box.append(card);
-  });
- },e=>showMessage("آپ کی مصنوعات لوڈ نہیں ہوئیں: "+e.message,true));
-}
-
-function watchOrders(){
- if(stopOrders)stopOrders();
-
- const q=query(collection(db,"orders"),where("shopOwnerUid","==",currentUser.uid));
-
- stopOrders=onSnapshot(q,snap=>{
-  const box=$("ordersList");
-  box.innerHTML="";
-
-  if(snap.empty){
-   box.innerHTML='<p class="small">ابھی کوئی آرڈر نہیں آیا۔</p>';
-   return;
-  }
-
-  snap.forEach(d=>{
-   const o=d.data();
-   const card=document.createElement("div");
-   card.className="shop-card";
-
-   const title=document.createElement("h3");
-   title.textContent=o.productName||"آرڈر";
-
-   const details=document.createElement("p");
-   details.className="small";
-   details.textContent="تعداد: "+o.qty+" | کل: Rs. "+money(o.total);
-
-   const phone=document.createElement("p");
-   phone.className="small";
-   phone.textContent="فون: "+(o.phone||"");
-
-   const status=document.createElement("p");
-   status.className="small";
-   status.textContent="حالت: "+(o.status||"pending");
-
-   card.append(title,details,phone,status);
-   box.append(card);
-  });
- },e=>showMessage("آرڈر لوڈ نہیں ہوئے: "+e.message,true));
-}
-
+window.logout=async()=>{if(unsubscribeChat)unsubscribeChat();await signOut(auth)};
 onAuthStateChanged(auth,async user=>{
  currentUser=user;
-
- $("authScreen").classList.toggle("hidden",!!user);
- $("appScreen").classList.toggle("hidden",!user);
- $("userEmail").textContent=user?user.email:"";
-
- if(user){
-  try{
-   await loadMyShop();
-  }catch(e){
-   showMessage("دکان کی معلومات نہیں مل سکیں: "+e.message,true);
+ if(!user){userProfile=null;myBusiness=null;showAuth();return}
+ try{
+  const snap=await getDoc(doc(db,"users",user.uid));
+  if(snap.exists())userProfile=snap.data();
+  else{
+   let legacy=null;
+   for(const col of ["shops","companies"]){
+    const q=await getDocs(query(collection(db,col),where("ownerUid","==",user.uid)));
+    if(!q.empty){legacy={role:col==="shops"?"shop":"company"};break}
+   }
+   userProfile={uid:user.uid,email:user.email,name:user.email,role:legacy?.role||"customer"};
   }
- }else{
-  myShop=null;
-  $("productPanel").classList.add("hidden");
-  $("ordersPanel").classList.add("hidden");
-
-  if(stopMyProducts){stopMyProducts();stopMyProducts=null}
-  if(stopOrders){stopOrders();stopOrders=null}
- }
+  await loadMyBusiness();
+  showApp();
+ }catch(e){alert("اکاؤنٹ لوڈ نہیں ہوا: "+e.message)}
 });
 
-watchProducts();
-watchShops();
+async function loadMyBusiness(){
+ myBusiness=null;
+ if(!currentUser)return;
+ for(const col of ["shops","companies"]){
+  const q=await getDocs(query(collection(db,col),where("ownerUid","==",currentUser.uid)));
+  if(!q.empty){myBusiness={...q.docs[0].data(),id:q.docs[0].id,businessType:col==="shops"?"shop":"company"};break}
+ }
+}
+async function loadAccount(){
+ if(!currentUser)return;
+ $("profileInfo").innerHTML=`<p>نام: ${safe(userProfile?.name)}</p><p>ای میل: ${safe(currentUser.email)}</p><p>اکاؤنٹ: ${safe(userProfile?.role)}</p>`;
+ const isBusiness=["shop","company"].includes(userProfile?.role);
+ $("businessForm").classList.toggle("hidden",!isBusiness||!!myBusiness);
+ $("productForm").classList.toggle("hidden",!myBusiness);
+ $("myProductsBox").classList.toggle("hidden",!myBusiness);
+ $("postForm").classList.toggle("hidden",!myBusiness);
+ if(myBusiness){
+  await loadMyProducts();
+  await loadMyOrders();
+ }
+}
+window.createBusiness=async()=>{
+ try{
+  if(!["shop","company"].includes(userProfile?.role))throw Error("صرف دکان یا کمپنی اکاؤنٹ کاروبار بنا سکتا ہے۔");
+  if(myBusiness)throw Error("آپ کا کاروبار پہلے سے موجود ہے۔");
+  const data={name:$("bizName").value.trim(),phone:$("bizPhone").value.trim(),whatsapp:$("bizWhatsApp").value.trim(),address:$("bizAddress").value.trim(),category:$("bizCategory").value.trim(),ownerUid:currentUser.uid,ownerType:userProfile.role,createdAt:serverTimestamp()};
+  if(!data.name||!data.phone||!data.address)throw Error("نام، فون اور پتہ ضروری ہیں۔");
+  const col=userProfile.role==="shop"?"shops":"companies";
+  const ref=await addDoc(collection(db,col),data);
+  myBusiness={...data,id:ref.id,businessType:userProfile.role};
+  msg("bizMessage","کاروبار کامیابی سے محفوظ ہوگیا۔");
+  await loadAccount();
+ }catch(e){msg("bizMessage",e.message)}
+};
+async function uploadImage(file){
+ if(!file)return "";
+ if(!file.type.startsWith("image/"))throw Error("صرف تصویر منتخب کریں۔");
+ if(file.size>5*1024*1024)throw Error("تصویر 5MB سے کم ہونی چاہیے۔");
+ const form=new FormData();form.append("file",file);form.append("upload_preset",UPLOAD_PRESET);
+ const res=await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`,{method:"POST",body:form});
+ const data=await res.json();if(!res.ok)throw Error(data.error?.message||"تصویر اپلوڈ نہیں ہوئی");
+ return data.secure_url;
+}
+window.addProduct=async()=>{
+ try{
+  if(!myBusiness)throw Error("پہلے اپنا کاروبار بنائیں۔");
+  const name=$("prodName").value.trim(),price=Number($("prodPrice").value),discount=$("prodDiscount").value===""?0:Number($("prodDiscount").value);
+  if(!name||!Number.isFinite(price)||price<=0)throw Error("پروڈکٹ کا نام اور درست قیمت درج کریں۔");
+  if(discount<0||discount>=price)throw Error("ڈسکاؤنٹ قیمت سے کم ہونا چاہیے۔");
+  msg("prodMessage","تصویر اپلوڈ ہو رہی ہے...");
+  const image=await uploadImage($("prodImage").files[0]);
+  await addDoc(collection(db,"products"),{name,price,discount,brand:$("prodBrand").value.trim(),desc:$("prodDesc").value.trim(),image,shopId:myBusiness.id,businessId:myBusiness.id,businessType:myBusiness.businessType,shopName:myBusiness.name,ownerUid:currentUser.uid,active:true,createdAt:serverTimestamp()});
+  msg("prodMessage","پروڈکٹ شامل ہوگئی۔");
+  ["prodName","prodBrand","prodPrice","prodDiscount","prodDesc","prodImage"].forEach(id=>$(id).value="");
+  await loadMyProducts();await loadProducts();
+ }catch(e){msg("prodMessage",e.message)}
+};
+async function loadProducts(){
+ try{
+  const snap=await getDocs(query(collection(db,"products"),where("active","==",true)));
+  allProducts=snap.docs.map(d=>({id:d.id,...d.data()}));renderProducts();
+ }catch(e){$("homeProducts").textContent="پروڈکٹس لوڈ نہیں ہوئیں: "+e.message}
+}
+window.renderProducts=()=>{
+ const term=$("searchInput")?.value.toLowerCase()||"";
+ const list=allProducts.filter(p=>(p.name||"").toLowerCase().includes(term)||(p.brand||"").toLowerCase().includes(term));
+ $("homeProducts").innerHTML=list.map(p=>productHTML(p)).join("")||"<p>ابھی کوئی پروڈکٹ موجود نہیں۔</p>";
+};
+function productHTML(p){
+ const finalPrice=Math.max(0,Number(p.price||0)-Number(p.discount||0));
+ return `<div class="product">${p.image?`<img src="${safe(p.image)}" alt="">`:""}<h3>${safe(p.name)}</h3><p class="muted">${safe(p.brand||"")}</p><p class="price">Rs ${finalPrice}</p>${p.discount?`<p class="muted">اصل قیمت: Rs ${safe(p.price)} | رعایت: Rs ${safe(p.discount)}</p>`:""}<p class="muted">${safe(p.shopName||"")}</p><button onclick="placeOrder('${p.id}')">آرڈر کریں</button><button onclick="startChat('${p.ownerUid}','${safe(p.shopName||"کاروبار")}')">چیٹ</button></div>`;
+}
+async function loadMyProducts(){
+ const q=await getDocs(query(collection(db,"products"),where("ownerUid","==",currentUser.uid)));
+ const items=q.docs.map(d=>({id:d.id,...d.data()}));
+ $("myProducts").innerHTML=items.map(p=>`<div class="product"><h3>${safe(p.name)}</h3><p>قیمت: Rs ${safe(p.price)}</p><button onclick="changePrice('${p.id}',${Number(p.price)})">قیمت تبدیل کریں</button></div>`).join("")||"ابھی پروڈکٹ نہیں۔";
+}
+window.changePrice=async(id,old)=>{
+ const value=prompt("نئی قیمت درج کریں",old);if(value===null)return;
+ const price=Number(value);if(!Number.isFinite(price)||price<=0)return alert("درست قیمت درج کریں");
+ try{await updateDoc(doc(db,"products",id),{price});alert("قیمت تبدیل ہوگئی");await loadMyProducts();await loadProducts()}
+ catch(e){alert("قیمت تبدیل نہیں ہوئی: "+e.message)}
+};
+window.placeOrder=async(id)=>{
+ try{
+  if(!currentUser)throw Error("آرڈر کے لیے لاگ اِن کریں۔");
+  if(userProfile?.role!=="customer")throw Error("آرڈر صرف کسٹمر اکاؤنٹ سے کیا جا سکتا ہے۔");
+  const p=allProducts.find(x=>x.id===id);if(!p)throw Error("پروڈکٹ نہیں ملی۔");
+  const qty=Number(prompt("کتنی مقدار چاہیے؟","1"));if(!Number.isInteger(qty)||qty<1)throw Error("درست مقدار درج کریں۔");
+  const phone=prompt("اپنا فون نمبر درج کریں");if(!phone)throw Error("فون نمبر ضروری ہے۔");
+  const price=Math.max(0,Number(p.price)-Number(p.discount||0));
+  await addDoc(collection(db,"orders"),{productId:p.id,productName:p.name,price,qty,total:price*qty,shopId:p.businessId||p.shopId,shopName:p.shopName,shopOwnerUid:p.ownerUid,buyerUid:currentUser.uid,buyerEmail:currentUser.email,phone,status:"pending",createdAt:serverTimestamp()});
+  alert("آپ کا آرڈر بھیج دیا گیا۔");
+  if(p.businessWhatsApp){const digits=String(p.businessWhatsApp).replace(/\D/g,"");if(digits)window.open(`https://wa.me/${digits}?text=${encodeURIComponent("میں نے WE MARKET پر "+p.name+" کا آرڈر دیا ہے۔")}`,"_blank")}
+ }catch(e){alert(e.message)}
+};
+async function loadMyOrders(){
+ const buyer=await getDocs(query(collection(db,"orders"),where("buyerUid","==",currentUser.uid)));
+ const seller=await getDocs(query(collection(db,"orders"),where("shopOwnerUid","==",currentUser.uid)));
+ const docs=[...buyer.docs,...seller.docs];
+ $("myOrders").innerHTML=docs.map(d=>{const o=d.data();return `<div class="product"><b>${safe(o.productName)}</b><p>مقدار: ${safe(o.qty)} | کل: Rs ${safe(o.total)}</p><p>حالت: ${safe(o.status)}</p>${o.shopOwnerUid===currentUser.uid?`<button onclick="completeOrder('${d.id}')">مکمل کریں</button>`:""}</div>`}).join("")||"ابھی کوئی آرڈر نہیں۔";
+}
+window.completeOrder=async(id)=>{
+ try{await updateDoc(doc(db,"orders",id),{status:"completed"});await loadMyOrders()}
+ catch(e){alert("آرڈر اپڈیٹ نہیں ہوا: "+e.message)}
+};
+async function loadBusinesses(){
+ const [shops,companies]=await Promise.all([getDocs(collection(db,"shops")),getDocs(collection(db,"companies"))]);
+ allBusinesses=[...shops.docs.map(d=>({...d.data(),id:d.id,type:"shop"})),...companies.docs.map(d=>({...d.data(),id:d.id,type:"company"}))];
+ $("businessList").innerHTML=allBusinesses.map(b=>`<div class="business"><h3>${safe(b.name)}</h3><p>${safe(b.category||"")}</p><p>${safe(b.address||"")}</p><button onclick="openBusiness('${b.id}','${b.type}')">کاروبار دیکھیں</button></div>`).join("")||"ابھی کوئی کاروبار نہیں۔";
+}
+window.openBusiness=async(id,type)=>{
+ const b=allBusinesses.find(x=>x.id===id&&x.type===type);if(!b)return;
+ const q=await getDocs(query(collection(db,"products"),where("businessId","==",id),where("active","==",true)));
+ const items=q.docs.map(d=>({id:d.id,...d.data()}));
+ $("businessDetail").classList.remove("hidden");
+ $("businessDetail").innerHTML=`<h2>${safe(b.name)}</h2><p>${safe(b.address)}</p><div class="grid">${items.map(p=>productHTML(p)).join("")||"ابھی کوئی پروڈکٹ نہیں۔"}</div>`;
+ $("businessDetail").scrollIntoView({behavior:"smooth"});
+};
+window.addPost=async()=>{
+ try{
+  if(!myBusiness)throw Error("پہلے کاروبار بنائیں۔");
+  const title=$("postTitle").value.trim(),description=$("postDesc").value.trim(),type=$("postType").value;
+  if(!title||!description)throw Error("عنوان اور تفصیل ضروری ہیں۔");
+  msg("postMessage","محفوظ ہو رہا ہے...");
+  const image=await uploadImage($("postImage").files[0]);
+  await addDoc(collection(db,"posts"),{title,description,type,image,ownerUid:currentUser.uid,businessId:myBusiness.id,businessType:myBusiness.businessType,businessName:myBusiness.name,createdAt:serverTimestamp()});
+  msg("postMessage","خبر شائع ہوگئی۔");await loadPosts();
+ }catch(e){msg("postMessage",e.message)}
+};
+async function loadPosts(){
+ try{
+  const snap=await getDocs(collection(db,"posts"));
+  const posts=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+  $("postsList").innerHTML=posts.map(p=>`<div class="post">${p.image?`<img src="${safe(p.image)}">`:""}<h3>${safe(p.title)}</h3><p>${safe(p.description)}</p><p class="muted">${safe(p.businessName||"")}</p><b>${({up:"قیمت میں اضافہ",down:"قیمت میں کمی",same:"قیمت برقرار",new:"نئی خبر"})[p.type]||"خبر"}</b></div>`).join("")||"ابھی کوئی خبر نہیں۔";
+ }catch(e){$("postsList").textContent="خبریں لوڈ نہیں ہوئیں: "+e.message}
+};
+window.startChat=async(ownerUid,ownerName)=>{
+ try{
+  if(!currentUser)throw Error("چیٹ کے لیے لاگ اِن کریں۔");
+  if(ownerUid===currentUser.uid)throw Error("اپنے آپ کو پیغام نہیں بھیج سکتے۔");
+  const members=[currentUser.uid,ownerUid].sort();
+  const chatId=members.join("_");
+  const ref=doc(db,"chats",chatId),snap=await getDoc(ref);
+  if(!snap.exists())await setDoc(ref,{members,memberNames:{[currentUser.uid]:userProfile?.name||currentUser.email,[ownerUid]:ownerName},lastMessage:"",updatedAt:serverTimestamp()});
+  activeChat=chatId;
+  $("chatPage").classList.remove("hidden");$("chatPage").scrollIntoView({behavior:"smooth"});
+  if(unsubscribeChat)unsubscribeChat();
+  unsubscribeChat=onSnapshot(query(collection(db,"chats",chatId,"messages"),orderBy("createdAt")),s=>{
+   $("chatMessages").innerHTML=s.docs.map(d=>{const m=d.data();return `<div class="msg ${m.senderUid===currentUser.uid?"mine":""}">${safe(m.text)}</div>`}).join("");
+   $("chatMessages").scrollTop=$("chatMessages").scrollHeight;
+  });
+ }catch(e){alert("چیٹ شروع نہیں ہوئی: "+e.message)}
+};
+window.sendMessage=async()=>{
+ try{
+  const text=$("chatText").value.trim();if(!text||!activeChat)return;
+  await addDoc(collection(db,"chats",activeChat,"messages"),{senderUid:currentUser.uid,text,image:"",createdAt:serverTimestamp()});
+  await updateDoc(doc(db,"chats",activeChat),{lastMessage:text,updatedAt:serverTimestamp()});
+  $("chatText").value="";
+ }catch(e){alert("پیغام نہیں بھیجا گیا: "+e.message)}
+};
 </script>
 </body>
 </html>
