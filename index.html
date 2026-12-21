@@ -62,8 +62,8 @@ main{max-width:1180px;margin:auto;padding:12px}
 .google-card{background:#fff;width:100%;max-width:380px;border-radius:16px;padding:26px;text-align:center;box-shadow:0 20px 60px #0005}
 .google-btn{background:#fff!important;color:#222!important;border:1px solid #ddd!important;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;font-size:16px;padding:14px;margin-top:16px;direction:ltr}
 .google-btn img{width:22px;height:22px}
-.role-select{display:flex;gap:8px;margin-top:14px;direction:ltr}
-.role-select button{flex:1;background:#f5f5f5;color:#333}
+.role-select{display:flex;gap:8px;margin-top:14px;direction:ltr;flex-wrap:wrap}
+.role-select button{flex:1;background:#f5f5f5;color:#333;min-width:70px}
 .role-select button.active{background:#f85606;color:#fff}
 #chatFab{position:fixed;bottom:18px;left:18px;z-index:90;width:58px;height:58px;border-radius:50%;background:#25D366;font-size:26px;box-shadow:0 6px 20px #0003;display:flex;align-items:center;justify-content:center}
 #chatPage{position:fixed;bottom:86px;left:16px;right:16px;z-index:99;background:#fff;border-radius:16px;box-shadow:0 -5px 25px #0003;max-height:70vh;display:flex;flex-direction:column;direction:rtl}
@@ -77,6 +77,9 @@ main{max-width:1180px;margin:auto;padding:12px}
 .shop-tabs button{background:#f0f0f0;color:#333;white-space:nowrap;flex:none}
 .shop-tabs button.active{background:#222;color:#fff}
 .fee-box{background:linear-gradient(135deg,#1a1a2e,#f85606);color:#fff;padding:18px;border-radius:12px}
+.company-box{background:#e3f2fd;border:2px solid #1976d2;padding:14px;border-radius:12px;margin:14px 0}
+.plumber-card{background:#fff;border:1px solid #eee;border-radius:12px;padding:14px;display:flex;gap:12px;align-items:center}
+.plumber-card img{width:60px;height:60px;border-radius:50%;object-fit:cover;flex:none}
 footer{text-align:center;padding:22px;color:#888;font-size:13px}
 @media(min-width:700px){.hero h1{font-size:30px}.grid{grid-template-columns:repeat(4,1fr)}#chatPage{left:16px;width:420px;right:auto}}
 @media(min-width:1000px){.grid{grid-template-columns:repeat(5,1fr)}}
@@ -86,16 +89,16 @@ footer{text-align:center;padding:22px;color:#888;font-size:13px}
 <div id="payPopup" class="hidden">
   <div class="pay-card">
     <div style="font-size:40px">💳</div>
-    <h2 style="margin:8px 0">پہلے 50 روپے بھیجو</h2>
-    <p style="color:#666;font-size:14px;line-height:1.6">پھر پورا مہینہ فری - کوئی فیس نہیں لیں گے۔<br>مہینہ ختم ہوگا تو پھر 50 بھیجنا ہوگا۔</p>
+    <h2 id="payTitle" style="margin:8px 0">پہلے 50 روپے بھیجو</h2>
+    <p id="payDesc" style="color:#666;font-size:14px;line-height:1.6">پھر پورا مہینہ فری - کوئی فیس نہیں لیں گے۔</p>
     <div class="pay-number">
       <span style="font-size:13px;color:#666">JazzCash پر بھیجو:</span>
       <b id="payNumber">03146371065</b>
       <span style="font-size:12px;color:#888">نام: WE MARKET</span>
     </div>
-    <p style="font-size:12px;color:#888">پیسے بھیجنے کے بعد ٹرانزیکشن ID لکھو، ممبرشپ فوراً کھل جائے گی۔</p>
+    <p style="font-size:12px;color:#888">پیسے بھیجنے کے بعد ٹرانزیکشن ID لکھو، ممبرشپ فوراً کھل جائے گی۔ کسٹمر کے لیے فری ہے۔</p>
     <input id="payTrxId" placeholder="ٹرانزیکشن ID لکھو - لازمی ہے">
-    <button onclick="confirmPayment()" style="width:100%;margin-top:8px;background:#25D366">✅ میں نے 50 بھیج دیے - فوراً کھولو</button>
+    <button id="payBtn" onclick="confirmPayment()" style="width:100%;margin-top:8px;background:#25D366">✅ میں نے پیسے بھیج دیے - فوراً کھولو</button>
     <p id="payMsg" style="font-size:12px;color:red;margin-top:8px"></p>
   </div>
 </div>
@@ -104,14 +107,15 @@ footer{text-align:center;padding:22px;color:#888;font-size:13px}
     <div style="font-size:32px;font-weight:900;color:#f85606;direction:ltr">WE <span style="color:#222">MARKET</span></div>
     <p style="color:#666;margin:10px 0;font-size:14px">جاری رکھنے کے لیے گوگل اکاؤنٹ سے کنیکٹ کریں</p>
     <div class="role-select">
-      <button id="roleCustomer" class="active" onclick="setRole('customer')">👤 کسٹمر</button>
-      <button id="roleShop" onclick="setRole('shop')">🏪 دکاندار</button>
-      <button id="roleCompany" onclick="setRole('company')">🏭 کمپنی</button>
+      <button id="roleCustomer" class="active" onclick="setRole('customer')">👤 کسٹمر - FREE</button>
+      <button id="roleShop" onclick="setRole('shop')">🏪 دکاندار - 50</button>
+      <button id="roleCompany" onclick="setRole('company')">🏭 کمپنی - 200</button>
+      <button id="rolePlumber" onclick="setRole('plumber')">🔧 پلمبر - 50</button>
     </div>
-    <p id="roleInfo" class="muted" style="margin-top:8px">کسٹمر - خریدنے کے لیے</p>
+    <p id="roleInfo" class="muted" style="margin-top:8px">کسٹمر - خریدنے کے لیے - بالکل فری</p>
     <button class="google-btn" onclick="loginWithGoogle()" id="googleBtn"><img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="G"> Google سے جاری رکھیں</button>
     <p id="authMessage" style="color:red;font-size:12px;margin-top:10px"></p>
-    <p style="font-size:11px;color:#888;margin-top:10px">Sign Up پر صرف 50 روپے JazzCash - پھر پورا مہینہ فری</p>
+    <p style="font-size:11px;color:#888;margin-top:10px">کسٹمر FREE • دکاندار / پلمبر 50 • کمپنی 200 • پھر پورا مہینہ فری</p>
   </div>
 </div>
 <header id="mainHeader">
@@ -121,6 +125,8 @@ footer{text-align:center;padding:22px;color:#888;font-size:13px}
   <nav>
    <button onclick="showPage('home')" id="btn-home" class="active">ہوم</button>
    <button onclick="showPage('businesses')" id="btn-businesses">دکانیں</button>
+   <button onclick="showPage('company')" id="btn-company">🏭 کمپنی مال</button>
+   <button onclick="showPage('plumbers')" id="btn-plumbers">🔧 پلمبر</button>
    <button onclick="showPage('posts')" id="btn-posts">خبریں</button>
    <button onclick="showPage('account')" id="btn-account">میرا اکاؤنٹ</button>
   </nav>
@@ -128,9 +134,17 @@ footer{text-align:center;padding:22px;color:#888;font-size:13px}
 </header>
 <main>
 <section id="homePage">
- <div class="hero"><div class="hero-text"><h1>ہارڈویئر، سینیٹری اور الیکٹرانک سامان</h1><p>دکانوں سے براہ راست - سب سے سستی قیمت • پہلے 50 روپے JazzCash دو، پورا مہینہ فری</p><button onclick="document.getElementById('homeProducts').scrollIntoView({behavior:'smooth'})">ابھی خریدیں →</button></div><div class="hero-img">🔧</div></div>
+ <div class="hero"><div class="hero-text"><h1>ہارڈویئر، سینیٹری اور الیکٹرانک سامان</h1><p>کسٹمر کے لیے بالکل فری • دکاندار / پلمبر 50 روپے، کمپنی 200 روپے، پھر پورا مہینہ فری</p><button onclick="document.getElementById('homeProducts').scrollIntoView({behavior:'smooth'})">ابھی خریدیں →</button></div><div class="hero-img">🔧</div></div>
  <div class="cats"><div class="cat" onclick="filterCat('')">✨ سب کچھ</div><div class="cat" onclick="filterCat('تالا')">🔒 تالے</div><div class="cat" onclick="filterCat('پائپ')">🚰 پائپ / سینیٹری</div><div class="cat" onclick="filterCat('ٹوٹی')">🚿 ٹوٹی / نلکا</div><div class="cat" onclick="filterCat('تار')">🔌 تار / الیکٹرانک</div><div class="cat" onclick="filterCat('بلب')">💡 بلب / لائٹ</div><div class="cat" onclick="filterCat('اوزار')">🛠️ اوزار</div></div>
- <div class="panel"><div class="section-title">🔥 آج کی بہترین ڈیلز</div><div id="homeProducts" class="grid"></div></div>
+ <div class="panel"><div class="section-title">🔥 آج کی بہترین ڈیلز - دکانوں کا مال (سب کے لیے)</div><div id="homeProducts" class="grid"></div></div>
+ <div class="panel" style="background:#fff3e0"><h3>🔧 پلمبر چاہیے؟</h3><p class="muted">اپنے علاقے کا پلمبر ڈھونڈو، WhatsApp پر بات کرو۔</p><button onclick="showPage('plumbers')" style="margin-top:8px">پلمبر دیکھیں →</button></div>
+</section>
+<section id="companyPage" class="hidden">
+ <div class="company-box"><h2>🏭 کمپنی کا مال - صرف دکانداروں کے لیے</h2><p style="font-size:13px;margin-top:6px">یہ مال کمپنی سے سیدھا دکاندار کو ملے گا۔ کسٹمر یہ مال نہیں خرید سکتا۔ کمپنی کی فیس 200 روپے ہے۔</p><p id="companyLockMsg" class="muted" style="margin-top:8px"></p></div>
+ <div class="panel"><div class="section-title">🏭 کمپنی کی پروڈکٹس</div><div id="companyProducts" class="grid"></div></div>
+</section>
+<section id="plumbersPage" class="hidden">
+ <div class="panel"><div class="section-title">🔧 پلمبر - اپنے علاقے کا کاریگر ڈھونڈو</div><p class="muted">اگر تم پلمبر ہو تو میرا اکاؤنٹ میں جا کر اپنی پروفائل بناؤ۔ پلمبر فیس 50 روپے ہے، کسٹمر کے لیے فری ہے۔</p><div id="plumberList" style="display:flex;flex-direction:column;gap:10px;margin-top:12px"></div></div>
 </section>
 <section id="businessesPage" class="hidden"><div class="panel"><div class="section-title">🏪 ہارڈویئر دکانیں</div><div id="businessList" class="grid"></div></div><div id="businessDetail" class="panel hidden"></div></section>
 <section id="postsPage" class="hidden"><div class="panel"><div class="section-title">📰 کاروباری خبریں</div><div id="postsList"></div></div></section>
@@ -139,20 +153,22 @@ footer{text-align:center;padding:22px;color:#888;font-size:13px}
  <div id="membershipBox" style="background:#e8f5e9;padding:14px;border-radius:12px;margin-top:14px">
    <b id="membershipText">✅ ممبرشپ چل رہی ہے</b>
    <p id="membershipDays" class="muted">پورا مہینہ فری ہے</p>
-   <button onclick="showPayPopup()" style="width:100%;margin-top:8px;background:#222">💳 اگلے مہینے کے 50 روپے ابھی بھیجو - JazzCash 03146371065</button>
+   <button id="renewBtn" onclick="showPayPopup()" style="width:100%;margin-top:8px;background:#222">💳 پیسے بھیجو - JazzCash 03146371065</button>
  </div>
  <div id="openShopBox" class="hidden" style="background:#fff3e0;padding:14px;border-radius:12px;margin-top:14px">
-   <b>🏪 تم ابھی کسٹمر ہو</b><p class="muted">دکان کھولنا چاہتے ہو؟ ایک بٹن دباؤ، دکاندار بن جاؤ۔</p>
-   <button onclick="becomeShopkeeper()" style="width:100%;margin-top:8px;background:#222">🏪 دکان کھولو - دکاندار بنو</button>
-   <button onclick="becomeCompany()" style="width:100%;margin-top:8px;background:#555">🏭 کمپنی بنو</button>
+   <b>🏪 تم ابھی کسٹمر ہو - فری</b><p class="muted">دکان کھولنا چاہتے ہو؟ دکاندار بنو تو 50 لگیں گے، کمپنی بنو تو 200 لگیں گے۔</p>
+   <button onclick="becomeShopkeeper()" style="width:100%;margin-top:8px;background:#222">🏪 دکان کھولو - دکاندار بنو - 50 روپے</button>
+   <button onclick="becomeCompany()" style="width:100%;margin-top:8px;background:#555">🏭 کمپنی بنو - 200 روپے</button>
+   <button onclick="becomePlumber()" style="width:100%;margin-top:8px;background:#1976d2">🔧 پلمبر بنو - 50 روپے</button>
    <p id="upgradeMsg" class="muted"></p>
  </div>
  </div>
- <div id="adminFeeBox" class="panel hidden"><div class="fee-box"><h2>💰 میری کمائی - 50 روپے فی ممبر</h2><p id="totalFee" style="font-size:28px;font-weight:900;margin:8px 0">Rs. 0</p><p style="font-size:12px;opacity:.9">کل ممبر: <span id="totalMembers">0</span> • JazzCash: 03146371065</p></div>
+ <div id="adminFeeBox" class="panel hidden"><div class="fee-box"><h2>💰 میری کمائی</h2><p id="totalFee" style="font-size:28px;font-weight:900;margin:8px 0">Rs. 0</p><p style="font-size:12px;opacity:.9">کل ممبر: <span id="totalMembers">0</span> • کسٹمر FREE • دکان/پلمبر 50 • کمپنی 200 • JazzCash: 03146371065</p></div>
  <h3 style="margin-top:14px;color:#222">⏳ نئی پیمنٹ - چیک کرو</h3>
- <p class="muted">یہ لوگ Auto Approve سے کھل گئے ہیں۔ تم JazzCash میں چیک کرو، اگر پیسے نہیں آئے تو Reject دبا دو، ان کی ممبرشپ بند ہو جائے گی۔</p>
+ <p class="muted">یہ لوگ Auto Approve سے کھل گئے ہیں۔ JazzCash میں چیک کرو، اگر پیسے نہیں آئے تو Reject دبا دو۔</p>
  <div id="pendingList"></div>
  </div>
+ <div id="plumberForm" class="panel hidden"><h2>🔧 پلمبر پروفائل بناؤ - 50 روپے</h2><p class="muted">لوگ تمہیں پلمبر والے پیج پر دیکھ کر بلائیں گے۔</p><input id="plumberName" placeholder="اپنا نام"><input id="plumberPhone" placeholder="فون / WhatsApp نمبر"><input id="plumberArea" placeholder="علاقہ - جیسے میربور بٹھورو، ٹھٹہ"><input id="plumberWork" placeholder="کام - جیسے پائپ، ٹوٹی، ٹینکی، موٹر"><input id="plumberRate" placeholder="دیہاڑی / ریٹ - جیسے 1000 روپے"><button onclick="savePlumber()">پلمبر پروفائل محفوظ کرو</button><p id="plumberMsg" class="muted"></p></div>
  <div id="myShopSection" class="panel hidden">
    <div class="shop-banner"><img id="shopAvatar" src="" onerror="this.src='https://via.placeholder.com/70'"><div><h2 id="shopNameTitle">میری دکان</h2><p id="shopMeta" style="font-size:12px;opacity:.9"></p><p id="shopAddress" style="font-size:12px;opacity:.8"></p></div></div>
    <div style="margin-top:10px"><button class="del-btn" onclick="deleteMyBusiness()" style="font-size:12px">🗑️ میری دکان ڈیلیٹ کرو</button></div>
@@ -173,7 +189,7 @@ footer{text-align:center;padding:22px;color:#888;font-size:13px}
  <div style="display:flex;gap:8px;padding:10px"><input id="chatText" placeholder="پیغام لکھیں..." style="margin:0"><button onclick="sendMessage()">بھیجیں</button></div>
 </section>
 </main>
-<footer>WE MARKET — ہارڈویئر • سینیٹری • الیکٹرانک • Sign Up پر صرف 50 روپے JazzCash 03146371065، پھر پورا مہینہ فری • Made in Pakistan</footer>
+<footer>WE MARKET — کسٹمر FREE • دکان / پلمبر 50 روپے، کمپنی 200 روپے • JazzCash 03146371065 • Made in Pakistan</footer>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
 import {getAuth,signInWithPopup,GoogleAuthProvider,onAuthStateChanged,setPersistence,browserLocalPersistence} from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
@@ -183,62 +199,72 @@ const app=initializeApp(firebaseConfig);const auth=getAuth(app);const db=getFire
 const CLOUD_NAME="mnlumxj6";const UPLOAD_PRESET="we_products";
 const ADMIN_EMAIL="hikmatkhankakar075@gmail.com";
 const ADMIN_JAZZCASH="03146371065";
+// FEES - CUSTOMER FREE, SHOP 50, PLUMBER 50, COMPANY 200
+function getFeeForRole(role){ if(role==="company") return 200; if(role==="shop"||role==="plumber") return 50; return 0; }
+function currentFee(){ if(userProfile && userProfile.role) return getFeeForRole(userProfile.role); return getFeeForRole(selectedRole); }
+function needsPayment(role){ return getFeeForRole(role) > 0; }
 let currentUser=null,userProfile=null,myBusiness=null,allProducts=[],allBusinesses=[],activeChat=null,unsubscribeChat=null,currentCat="",selectedRole="customer";
 const $=id=>document.getElementById(id);const say=(id,text)=>$(id).textContent=text;
 function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-window.showPayPopup=()=>{$("payPopup").classList.remove("hidden");$("payNumber").textContent=ADMIN_JAZZCASH;};
-window.setRole=r=>{selectedRole=r;["Customer","Shop","Company"].forEach(k=>$("role"+k).classList.remove("active"));$("role"+(r==="customer"?"Customer":r==="shop"?"Shop":"Company")).classList.add("active");$("roleInfo").textContent=r==="customer"?"کسٹمر - خریدنے کے لیے":r==="shop"?"دکاندار - بیچنے کے لیے":"کمپنی - بیچنے کے لیے";};
-window.loginWithGoogle=async()=>{const btn=$("googleBtn");btn.textContent="گوگل کھل رہا ہے...";btn.disabled=true;try{const provider=new GoogleAuthProvider();const cred=await signInWithPopup(auth,provider);const user=cred.user;const snap=await getDoc(doc(db,"users",user.uid));if(!snap.exists()){await setDoc(doc(db,"users",user.uid),{uid:user.uid,email:user.email,name:user.displayName||user.email.split("@")[0],photo:user.photoURL||"",role:selectedRole,feePaid:false,validUntil:null,createdAt:serverTimestamp()});}$("googlePopup").classList.add("hidden");}catch(e){say("authMessage","گوگل سائن ان نہیں ہوا: "+e.message);}btn.innerHTML='<img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="G"> Google سے جاری رکھیں';btn.disabled=false;};
-// AUTO APPROVE - BANDA WAIT NA KARE, ADMIN BAAD ME CHECK KAREGA
+window.showPayPopup=()=>{ if(userProfile && userProfile.role==="customer"){ alert("تم کسٹمر ہو، تمہارے لیے فری ہے۔ پیسے نہیں دینے۔"); return; } const fee=currentFee(); $("payTitle").textContent="پہلے "+fee+" روپے بھیجو"; $("payDesc").innerHTML="پھر پورا مہینہ فری - کوئی فیس نہیں لیں گے۔<br>مہینہ ختم ہوگا تو پھر "+fee+" بھیجنا ہوگا۔ کسٹمر کے لیے فری ہے۔"; $("payBtn").textContent="✅ میں نے "+fee+" بھیج دیے - فوراً کھولو"; $("payPopup").classList.remove("hidden"); $("payNumber").textContent=ADMIN_JAZZCASH; };
+window.setRole=r=>{selectedRole=r;["Customer","Shop","Company","Plumber"].forEach(k=>$("role"+k).classList.remove("active"));$("role"+(r==="customer"?"Customer":r==="shop"?"Shop":r==="company"?"Company":"Plumber")).classList.add("active");$("roleInfo").textContent=r==="customer"?"کسٹمر - خریدنے کے لیے - بالکل فری":r==="shop"?"دکاندار - بیچنے کے لیے - 50 روپے":r==="company"?"کمپنی - دکانداروں کو بیچنے کے لیے - 200 روپے":"پلمبر - کام ڈھونڈنے کے لیے - 50 روپے";};
+window.loginWithGoogle=async()=>{const btn=$("googleBtn");btn.textContent="گوگل کھل رہا ہے...";btn.disabled=true;try{const provider=new GoogleAuthProvider();const cred=await signInWithPopup(auth,provider);const user=cred.user;const snap=await getDoc(doc(db,"users",user.uid));if(!snap.exists()){const isFree=selectedRole==="customer";await setDoc(doc(db,"users",user.uid),{uid:user.uid,email:user.email,name:user.displayName||user.email.split("@")[0],photo:user.photoURL||"",role:selectedRole,feePaid:isFree,validUntil:null,createdAt:serverTimestamp()});}$("googlePopup").classList.add("hidden");}catch(e){say("authMessage","گوگل سائن ان نہیں ہوا: "+e.message);}btn.innerHTML='<img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="G"> Google سے جاری رکھیں';btn.disabled=false;};
 window.confirmPayment=async()=>{
  try{
   const trx=$("payTrxId").value.trim();
-  if(!trx){say("payMsg","ٹرانزیکشن ID لکھنا لازمی ہے۔ JazzCash والے SMS سے دیکھ کر لکھو۔");return;}
+  if(!trx){say("payMsg","ٹرانزیکشن ID لکھنا لازمی ہے۔");return;}
   if(!currentUser){say("payMsg","پہلے گوگل سے کنیکٹ کرو۔");return;}
+  const fee=currentFee();
+  if(fee===0){ $("payPopup").classList.add("hidden"); alert("تم کسٹمر ہو، تمہارے لیے فری ہے۔"); return; }
   say("payMsg","کھولا جا رہا ہے...");
   const validUntil=new Date();validUntil.setDate(validUntil.getDate()+30);
-  await addDoc(collection(db,"payments"),{userId:currentUser.uid,userEmail:currentUser.email,userName:userProfile.name||"",amount:50,trxId:trx,type:"signup_monthly",method:"JazzCash",jazzcash:ADMIN_JAZZCASH,status:"auto_approved_pending_check",createdAt:serverTimestamp()});
-  await updateDoc(doc(db,"users",currentUser.uid),{feePaid:true,feePaidAt:serverTimestamp(),validUntil:validUntil,lastTrxId:trx});
+  await addDoc(collection(db,"payments"),{userId:currentUser.uid,userEmail:currentUser.email,userName:userProfile.name||"",amount:fee,trxId:trx,type:"signup_monthly",method:"JazzCash",jazzcash:ADMIN_JAZZCASH,role:userProfile.role||selectedRole,status:"auto_approved_pending_check",createdAt:serverTimestamp()});
+  await updateDoc(doc(db,"users",currentUser.uid),{feePaid:true,feePaidAt:serverTimestamp(),validUntil:validUntil,lastTrxId:trx,lastFee:fee});
   userProfile.feePaid=true;userProfile.validUntil=validUntil;
   $("payPopup").classList.add("hidden");
-  alert("✅ مبارک ہو! تمہاری ممبرشپ فوراً کھل گئی۔ پورا مہینہ فری ہے۔");
-  const msg="WE MARKET - نیا ممبر: "+(userProfile.name||"")+" نے 50 بھیجے ہیں۔ TID: "+trx;
+  alert("✅ مبارک ہو! تمہاری ممبرشپ فوراً کھل گئی۔ "+fee+" روپے والی۔ پورا مہینہ فری ہے۔");
+  const msg="WE MARKET - نیا ممبر ("+(userProfile.role||"")+") : "+(userProfile.name||"")+" نے "+fee+" بھیجے ہیں۔ TID: "+trx;
   window.open("https://wa.me/923146371065?text="+encodeURIComponent(msg),"_blank");
   say("payMsg","");await loadAccount();
  }catch(e){say("payMsg","نہیں ہوا: "+e.message);}
 };
-window.verifyPayment=async(paymentId)=>{try{if(!confirm("کیا تم نے JazzCash میں 50 چیک کر لیے؟ OK دباؤ تو یہ Verified ہو جائے گا۔"))return;await updateDoc(doc(db,"payments",paymentId),{status:"verified"});await loadAccount();}catch(e){alert("نہیں ہوا: "+e.message);}};
-window.rejectPayment=async(paymentId,userId)=>{try{if(!confirm("اگر پیسے نہیں آئے تو Reject دباؤ، اس کی ممبرشپ بند ہو جائے گی۔ پکا ہے؟"))return;await updateDoc(doc(db,"payments",paymentId),{status:"rejected"});await updateDoc(doc(db,"users",userId),{feePaid:false,validUntil:null});alert("Reject ہو گیا، ممبرشپ بند کر دی۔");await loadAccount();}catch(e){alert("Reject نہیں ہوا: "+e.message);}};
-function isMembershipValid(){if(!userProfile) return false;if(!userProfile.feePaid) return false;if(!userProfile.validUntil) return false;const v=userProfile.validUntil.toDate?userProfile.validUntil.toDate():new Date(userProfile.validUntil);return v>new Date();}
+window.verifyPayment=async(paymentId)=>{try{if(!confirm("کیا تم نے JazzCash میں پیسے چیک کر لیے؟"))return;await updateDoc(doc(db,"payments",paymentId),{status:"verified"});await loadAccount();}catch(e){alert("نہیں ہوا: "+e.message);}};
+window.rejectPayment=async(paymentId,userId)=>{try{if(!confirm("اگر پیسے نہیں آئے تو Reject دباؤ، ممبرشپ بند ہو جائے گی۔"))return;await updateDoc(doc(db,"payments",paymentId),{status:"rejected"});await updateDoc(doc(db,"users",userId),{feePaid:false,validUntil:null});alert("Reject ہو گیا۔");await loadAccount();}catch(e){alert("Reject نہیں ہوا: "+e.message);}};
+function isMembershipValid(){if(!userProfile) return false;if(userProfile.role==="customer") return true;if(!userProfile.feePaid) return false;if(!userProfile.validUntil) return false;const v=userProfile.validUntil.toDate?userProfile.validUntil.toDate():new Date(userProfile.validUntil);return v>new Date();}
 function daysLeft(){if(!userProfile || !userProfile.validUntil) return 0;const v=userProfile.validUntil.toDate?userProfile.validUntil.toDate():new Date(userProfile.validUntil);return Math.max(0,Math.ceil((v-new Date())/(1000*60*60*24)));}
 window.toggleChatList=()=>{$("chatPage").classList.toggle("hidden");};
 window.closeChat=()=>{$("chatPage").classList.add("hidden");};
 window.filterCat=c=>{currentCat=c;renderProducts();};
 window.showShopTab=t=>{["Products","Posts","Orders"].forEach(k=>$("tab"+k).classList.remove("active"));$("tab"+t).classList.add("active");$("shopTabProducts").classList.toggle("hidden",t!=="products");$("shopTabPosts").classList.toggle("hidden",t!=="posts");$("shopTabOrders").classList.toggle("hidden",t!=="orders");};
-window.showPage=page=>{["home","businesses","account","posts"].forEach(p=>$(p+"Page").classList.add("hidden"));$(page+"Page").classList.remove("hidden");document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));let b=$("btn-"+page);if(b)b.classList.add("active");if(page==="home")loadProducts();if(page==="businesses")loadBusinesses();if(page==="posts")loadPosts();if(page==="account")loadAccount();};
-window.becomeShopkeeper=async()=>{try{if(!isMembershipValid()){alert("پہلے 50 روپے والی ممبرشپ کرو، پھر دکان کھول سکو گے۔");showPayPopup();return;}if(!confirm("کیا تم دکاندار بننا چاہتے ہو؟"))return;await updateDoc(doc(db,"users",currentUser.uid),{role:"shop"});userProfile.role="shop";say("upgradeMsg","✅ مبارک ہو! اب تم دکاندار بن گئے۔");await loadAccount();}catch(e){say("upgradeMsg","نہیں ہوا: "+e.message)}};
-window.becomeCompany=async()=>{try{if(!isMembershipValid()){alert("پہلے 50 روپے والی ممبرشپ کرو۔");showPayPopup();return;}if(!confirm("کیا تم کمپنی بننا چاہتے ہو؟"))return;await updateDoc(doc(db,"users",currentUser.uid),{role:"company"});userProfile.role="company";say("upgradeMsg","✅ مبارک ہو! اب تم کمپنی بن گئے۔");await loadAccount();}catch(e){say("upgradeMsg","نہیں ہوا: "+e.message)}};
-onAuthStateChanged(auth,async user=>{currentUser=user;if(!user){$("googlePopup").classList.remove("hidden");return;}try{let snap=await getDoc(doc(db,"users",user.uid));if(!snap.exists()){await setDoc(doc(db,"users",user.uid),{uid:user.uid,email:user.email,name:user.displayName||user.email.split("@")[0],photo:user.photoURL||"",role:selectedRole,feePaid:false,validUntil:null,createdAt:serverTimestamp()});snap=await getDoc(doc(db,"users",user.uid));}userProfile=snap.data();$("googlePopup").classList.add("hidden");await loadMyBusiness();showPage("home");if(!isMembershipValid() && currentUser.email!==ADMIN_EMAIL){setTimeout(()=>{showPayPopup();},800);}}catch(e){say("authMessage","اکاؤنٹ لوڈ نہیں ہوا: "+e.message);}});
+window.showPage=page=>{["home","businesses","company","plumbers","account","posts"].forEach(p=>$(p+"Page").classList.add("hidden"));$(page+"Page").classList.remove("hidden");document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));let b=$("btn-"+page);if(b)b.classList.add("active");if(page==="home")loadProducts();if(page==="businesses")loadBusinesses();if(page==="company")loadCompanyProducts();if(page==="plumbers")loadPlumbers();if(page==="posts")loadPosts();if(page==="account")loadAccount();};
+window.becomeShopkeeper=async()=>{try{if(!isMembershipValid()||userProfile.role!=="shop"){ /* customer se shop bante waqt pehle role badlo phir fee */ } if(!confirm("کیا تم دکاندار بننا چاہتے ہو؟ فیس 50 روپے ہے۔"))return;await updateDoc(doc(db,"users",currentUser.uid),{role:"shop",feePaid:false,validUntil:null});userProfile.role="shop";userProfile.feePaid=false;userProfile.validUntil=null;say("upgradeMsg","اب 50 روپے بھیجو، پھر دکان کھلے گی۔");showPayPopup();await loadAccount();}catch(e){say("upgradeMsg","نہیں ہوا: "+e.message)}};
+window.becomeCompany=async()=>{try{if(!confirm("کیا تم کمپنی بننا چاہتے ہو؟ فیس 200 روپے ہے۔"))return;await updateDoc(doc(db,"users",currentUser.uid),{role:"company",feePaid:false,validUntil:null});userProfile.role="company";userProfile.feePaid=false;userProfile.validUntil=null;say("upgradeMsg","اب 200 روپے بھیجو، پھر کمپنی کھلے گی۔");showPayPopup();await loadAccount();}catch(e){say("upgradeMsg","نہیں ہوا: "+e.message)}};
+window.becomePlumber=async()=>{try{if(!confirm("کیا تم پلمبر بننا چاہتے ہو؟ فیس 50 روپے ہے۔"))return;await updateDoc(doc(db,"users",currentUser.uid),{role:"plumber",feePaid:false,validUntil:null});userProfile.role="plumber";userProfile.feePaid=false;userProfile.validUntil=null;say("upgradeMsg","اب 50 روپے بھیجو، پھر پلمبر پروفائل بنے گا۔");showPayPopup();await loadAccount();}catch(e){say("upgradeMsg","نہیں ہوا: "+e.message)}};
+window.savePlumber=async()=>{try{if(!isMembershipValid()){alert("پہلے 50 روپے والی ممبرشپ کرو۔");showPayPopup();return;}const name=$("plumberName").value.trim()||userProfile.name;const phone=$("plumberPhone").value.trim();const area=$("plumberArea").value.trim();const work=$("plumberWork").value.trim();if(!phone||!area||!work)throw Error("فون، علاقہ اور کام لازمی ہے۔");await addDoc(collection(db,"plumbers"),{name,phone,area,work,rate:$("plumberRate").value.trim(),ownerUid:currentUser.uid,photo:userProfile.photo||"",createdAt:serverTimestamp()});say("plumberMsg","✅ تمہاری پلمبر پروفائل بن گئی۔");await loadPlumbers();}catch(e){say("plumberMsg",e.message)}};
+async function loadPlumbers(){try{const snap=await getDocs(collection(db,"plumbers"));const list=snap.docs.map(d=>({id:d.id,...d.data()}));$("plumberList").innerHTML=list.map(p=>`<div class="plumber-card"><img src="${safe(p.photo||"https://via.placeholder.com/60")}"><div style="flex:1"><b>🔧 ${safe(p.name)}</b><p style="font-size:13px">${safe(p.work)}</p><p class="muted">📍 ${safe(p.area)} • 💰 ${safe(p.rate||"ریٹ پر بات کرو")}</p></div><div style="display:flex;flex-direction:column;gap:6px"><button onclick="window.open('https://wa.me/${String(p.phone).replace(/\D/g,"")}?text=${encodeURIComponent("سلام، WE MARKET سے نمبر ملا ہے، پلمبر کا کام ہے۔") }','_blank')" style="background:#25D366;font-size:12px">WhatsApp</button>${currentUser && p.ownerUid===currentUser.uid?`<button class="del-btn" style="font-size:12px" onclick="deletePlumber('${p.id}')">ڈیلیٹ</button>`:""}</div></div>`).join("")||"<p>ابھی کوئی پلمبر نہیں ہے۔</p>";}catch(e){$("plumberList").textContent="پلمبر لوڈ نہیں ہوئے: "+e.message;}}
+window.deletePlumber=async(id)=>{try{if(!confirm("پلمبر پروفائل ڈیلیٹ کروں؟"))return;await deleteDoc(doc(db,"plumbers",id));await loadPlumbers();}catch(e){alert(e.message)}};
+onAuthStateChanged(auth,async user=>{currentUser=user;if(!user){$("googlePopup").classList.remove("hidden");return;}try{let snap=await getDoc(doc(db,"users",user.uid));if(!snap.exists()){const isFree=selectedRole==="customer";await setDoc(doc(db,"users",user.uid),{uid:user.uid,email:user.email,name:user.displayName||user.email.split("@")[0],photo:user.photoURL||"",role:selectedRole,feePaid:isFree,validUntil:null,createdAt:serverTimestamp()});snap=await getDoc(doc(db,"users",user.uid));}userProfile=snap.data();$("googlePopup").classList.add("hidden");await loadMyBusiness();showPage("home");if(!isMembershipValid() && currentUser.email!==ADMIN_EMAIL && userProfile.role!=="customer"){setTimeout(()=>{showPayPopup();},800);}}catch(e){say("authMessage","اکاؤنٹ لوڈ نہیں ہوا: "+e.message);}});
 async function loadMyBusiness(){myBusiness=null;for(const col of ["shops","companies"]){const q=await getDocs(query(collection(db,col),where("ownerUid","==",currentUser.uid)));if(!q.empty){myBusiness={...q.docs[0].data(),id:q.docs[0].id,businessType:col==="shops"?"shop":"company"};break;}}}
 async function loadAccount(){
  if(!currentUser)return;
- $("profileInfo").innerHTML=`<p>نام: ${safe(userProfile.name)}</p><p>ای میل: ${safe(currentUser.email)}</p><p>اکاؤنٹ: ${safe(userProfile.role)}</p>`;
+ const fee=currentFee();
+ $("profileInfo").innerHTML=`<p>نام: ${safe(userProfile.name)}</p><p>ای میل: ${safe(currentUser.email)}</p><p>اکاؤنٹ: ${safe(userProfile.role)} • فیس: ${fee===0?"FREE":fee+" روپے"}</p>`;
  $("userPhoto").innerHTML=userProfile.photo?`<img src="${safe(userProfile.photo)}" style="width:70px;height:70px;border-radius:50%;object-fit:cover">`:"";
  const isCustomer=userProfile.role==="customer";
  const isBusiness=["shop","company"].includes(userProfile.role);
  const isAdmin=currentUser.email===ADMIN_EMAIL;
  const valid=isMembershipValid();
  const left=daysLeft();
- $("membershipText").textContent=valid?`✅ ممبرشپ چل رہی ہے - ${left} دن باقی ہیں`:"❌ ممبرشپ ختم ہے - پہلے 50 روپے JazzCash پر بھیجو";
- $("membershipDays").textContent=valid?`پورا مہینہ فری ہے، کوئی فیس نہیں۔`:"50 روپے JazzCash 03146371065 پر بھیجو، پھر فوراً کھل جائے گا۔";
- $("membershipBox").style.background=valid?"#e8f5e9":"#ffebee";
+ if(isCustomer){ $("membershipText").textContent="✅ کسٹمر اکاؤنٹ - بالکل فری"; $("membershipDays").textContent="تمہارے لیے کوئی پیسہ نہیں، فری میں آرڈر کرو۔"; $("membershipBox").style.background="#e8f5e9"; $("renewBtn").classList.add("hidden"); }
+ else { $("membershipText").textContent=valid?`✅ ممبرشپ چل رہی ہے - ${left} دن باقی ہیں`:"❌ ممبرشپ ختم ہے - پہلے "+fee+" روپے JazzCash پر بھیجو"; $("membershipDays").textContent=valid?`پورا مہینہ فری ہے۔` : fee+" روپے JazzCash 03146371065 پر بھیجو، پھر فوراً کھل جائے گا۔"; $("membershipBox").style.background=valid?"#e8f5e9":"#ffebee"; $("renewBtn").classList.remove("hidden"); $("renewBtn").textContent="💳 اگلے مہینے کے "+fee+" روپے ابھی بھیجو - JazzCash 03146371065"; }
  $("openShopBox").classList.toggle("hidden",!isCustomer);
  $("businessForm").classList.toggle("hidden",!isBusiness||!!myBusiness);
  $("productForm").classList.toggle("hidden",!myBusiness);
  $("postForm").classList.toggle("hidden",!myBusiness);
  $("myShopSection").classList.toggle("hidden",!myBusiness);
- $("customerOrdersBox").classList.toggle("hidden",!isCustomer);
+ $("customerOrdersBox").classList.toggle("hidden",!(isCustomer||userProfile.role==="shop"));
  $("adminFeeBox").classList.toggle("hidden",!isAdmin);
+ $("plumberForm").classList.toggle("hidden",userProfile.role!=="plumber");
  if(isAdmin){await loadAdminFee();await loadPendingPayments();}
  if(myBusiness){
    $("shopNameTitle").textContent=myBusiness.name;
@@ -246,27 +272,31 @@ async function loadAccount(){
    $("shopAddress").textContent=myBusiness.address||"";
    $("shopAvatar").src=userProfile.photo||"https://via.placeholder.com/70";
    await loadMyProducts();await loadMyPosts();await loadMyOrders();
- } else if(isCustomer){
+ } else if(isCustomer || userProfile.role==="shop" || userProfile.role==="plumber"){
    const buyer=await getDocs(query(collection(db,"orders"),where("buyerUid","==",currentUser.uid)));
    $("myOrdersCustomer").innerHTML=buyer.docs.map(d=>{const o=d.data();return `<div class="panel"><b>${safe(o.productName)}</b><p>کل: Rs ${safe(o.total)} | حالت: ${safe(o.status)}</p></div>`}).join("")||"ابھی کوئی آرڈر نہیں۔";
  }
 }
 async function loadAdminFee(){try{const snap=await getDocs(collection(db,"payments"));let total=0;snap.forEach(d=>{if(d.data().status!=="rejected") total+=Number(d.data().amount||0);});$("totalFee").textContent="Rs. "+total;const usersSnap=await getDocs(collection(db,"users"));$("totalMembers").textContent=usersSnap.size;}catch(e){$("totalFee").textContent="لوڈ نہیں ہوا";}}
-async function loadPendingPayments(){try{const snap=await getDocs(query(collection(db,"payments"),where("status","==","auto_approved_pending_check")));$("pendingList").innerHTML=snap.docs.map(d=>{const p=d.data();return `<div class="panel" style="border:2px solid #f85606"><b>${safe(p.userName||"نام نہیں")}</b><p>ای میل: ${safe(p.userEmail)}</p><p>ٹرانزیکشن ID: <b>${safe(p.trxId)}</b></p><p>رقم: Rs ${safe(p.amount)} • JazzCash - Auto Approve سے کھلا ہوا ہے</p><div style="display:flex;gap:8px"><button class="approve-btn" onclick="verifyPayment('${d.id}')">✅ Verified - پیسے آ گئے</button><button class="del-btn" onclick="rejectPayment('${d.id}','${p.userId}')">❌ Reject - پیسے نہیں آئے، بند کرو</button></div></div>`}).join("")||"<p>ابھی کوئی نئی پیمنٹ نہیں ہے۔</p>";}catch(e){$("pendingList").textContent="Pending لوڈ نہیں ہوا: "+e.message;}}
-window.createBusiness=async()=>{try{if(!isMembershipValid()){alert("پہلے 50 روپے والی ممبرشپ کرو۔");showPayPopup();return;}if(!["shop","company"].includes(userProfile.role))throw Error("صرف دکان یا کمپنی اکاؤنٹ کاروبار بنا سکتا ہے۔");if(myBusiness)throw Error("کاروبار پہلے سے موجود ہے۔");const data={name:$("bizName").value.trim(),phone:$("bizPhone").value.trim(),whatsapp:$("bizWhatsApp").value.trim(),address:$("bizAddress").value.trim(),category:$("bizCategory").value.trim(),ownerUid:currentUser.uid,ownerType:userProfile.role,createdAt:serverTimestamp()};if(!data.name||!data.phone||!data.address)throw Error("نام، فون اور پتہ ضروری ہیں۔");const col=userProfile.role==="shop"?"shops":"companies";const ref=await addDoc(collection(db,col),data);myBusiness={...data,id:ref.id,businessType:userProfile.role};say("bizMessage","کاروبار محفوظ ہوگیا۔");await loadAccount();}catch(e){say("bizMessage",e.message)}};
+async function loadPendingPayments(){try{const snap=await getDocs(query(collection(db,"payments"),where("status","==","auto_approved_pending_check")));$("pendingList").innerHTML=snap.docs.map(d=>{const p=d.data();return `<div class="panel" style="border:2px solid #f85606"><b>${safe(p.userName||"نام نہیں")} (${safe(p.role||"")})</b><p>ای میل: ${safe(p.userEmail)}</p><p>ٹرانزیکشن ID: <b>${safe(p.trxId)}</b></p><p>رقم: Rs ${safe(p.amount)}</p><div style="display:flex;gap:8px"><button class="approve-btn" onclick="verifyPayment('${d.id}')">✅ Verified</button><button class="del-btn" onclick="rejectPayment('${d.id}','${p.userId}')">❌ Reject</button></div></div>`}).join("")||"<p>ابھی کوئی نئی پیمنٹ نہیں ہے۔</p>";}catch(e){$("pendingList").textContent="Pending لوڈ نہیں ہوا: "+e.message;}}
+window.createBusiness=async()=>{try{if(!isMembershipValid()){alert("پہلے "+currentFee()+" روپے والی ممبرشپ کرو۔");showPayPopup();return;}if(!["shop","company"].includes(userProfile.role))throw Error("صرف دکان یا کمپنی اکاؤنٹ کاروبار بنا سکتا ہے۔");if(myBusiness)throw Error("کاروبار پہلے سے موجود ہے۔");const data={name:$("bizName").value.trim(),phone:$("bizPhone").value.trim(),whatsapp:$("bizWhatsApp").value.trim(),address:$("bizAddress").value.trim(),category:$("bizCategory").value.trim(),ownerUid:currentUser.uid,ownerType:userProfile.role,createdAt:serverTimestamp()};if(!data.name||!data.phone||!data.address)throw Error("نام، فون اور پتہ ضروری ہیں۔");const col=userProfile.role==="shop"?"shops":"companies";const ref=await addDoc(collection(db,col),data);myBusiness={...data,id:ref.id,businessType:userProfile.role};say("bizMessage","کاروبار محفوظ ہوگیا۔");await loadAccount();}catch(e){say("bizMessage",e.message)}};
 async function uploadImage(file){if(!file)return "";if(!file.type.startsWith("image/"))throw Error("صرف تصویر منتخب کریں۔");if(file.size>5*1024*1024)throw Error("تصویر 5MB سے کم ہونی چاہیے۔");const form=new FormData();form.append("file",file);form.append("upload_preset",UPLOAD_PRESET);const res=await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`,{method:"POST",body:form});const data=await res.json();if(!res.ok)throw Error(data.error?.message||"تصویر اپلوڈ نہیں ہوئی۔");return data.secure_url;}
-window.addProduct=async()=>{try{if(!isMembershipValid()){alert("ممبرشپ ختم ہے۔ پہلے 50 روپے بھیجو۔");showPayPopup();return;}if(!myBusiness)throw Error("پہلے کاروبار بنائیں۔");const name=$("prodName").value.trim();const price=Number($("prodPrice").value);const discount=$("prodDiscount").value===""?0:Number($("prodDiscount").value);if(!name||!Number.isFinite(price)||price<=0)throw Error("پروڈکٹ کا نام اور درست قیمت درج کریں۔");if(!Number.isFinite(discount)||discount<0||discount>=price)throw Error("ڈسکاؤنٹ درست درج کریں۔");say("prodMessage","تصویر اپلوڈ ہو رہی ہے...");const image=await uploadImage($("prodImage").files[0]);await addDoc(collection(db,"products"),{name,price,discount,brand:$("prodBrand").value.trim(),desc:$("prodDesc").value.trim(),image,shopId:myBusiness.id,businessId:myBusiness.id,businessType:myBusiness.businessType,shopName:myBusiness.name,businessWhatsApp:myBusiness.whatsapp||"",ownerUid:currentUser.uid,active:true,createdAt:serverTimestamp()});say("prodMessage","پروڈکٹ شامل ہوگئی۔");["prodName","prodBrand","prodPrice","prodDiscount","prodDesc","prodImage"].forEach(id=>$(id).value="");await loadMyProducts();await loadProducts();}catch(e){say("prodMessage",e.message)}};
-async function loadProducts(){try{const snap=await getDocs(query(collection(db,"products"),where("active","==",true)));allProducts=snap.docs.map(d=>({id:d.id,...d.data()}));renderProducts();}catch(e){$("homeProducts").textContent="پروڈکٹس لوڈ نہیں ہوئیں: "+e.message}}
-window.renderProducts=()=>{const term=$("searchInput")?.value.toLowerCase()||"";const list=allProducts.filter(p=>((p.name||"").toLowerCase().includes(term)||(p.brand||"").toLowerCase().includes(term))&&(!currentCat||(p.name+" "+(p.desc||"")).includes(currentCat)));$("homeProducts").innerHTML=list.map(productHTML).join("")||"<p>ابھی کوئی پروڈکٹ موجود نہیں۔</p>";};
+window.addProduct=async()=>{try{if(!isMembershipValid()){alert("ممبرشپ ختم ہے۔ پہلے "+currentFee()+" روپے بھیجو۔");showPayPopup();return;}if(!myBusiness)throw Error("پہلے کاروبار بنائیں۔");const name=$("prodName").value.trim();const price=Number($("prodPrice").value);const discount=$("prodDiscount").value===""?0:Number($("prodDiscount").value);if(!name||!Number.isFinite(price)||price<=0)throw Error("پروڈکٹ کا نام اور درست قیمت درج کریں۔");if(!Number.isFinite(discount)||discount<0||discount>=price)throw Error("ڈسکاؤنٹ درست درج کریں۔");say("prodMessage","تصویر اپلوڈ ہو رہی ہے...");const image=await uploadImage($("prodImage").files[0]);await addDoc(collection(db,"products"),{name,price,discount,brand:$("prodBrand").value.trim(),desc:$("prodDesc").value.trim(),image,shopId:myBusiness.id,businessId:myBusiness.id,businessType:myBusiness.businessType,shopName:myBusiness.name,businessWhatsApp:myBusiness.whatsapp||"",ownerUid:currentUser.uid,active:true,createdAt:serverTimestamp()});say("prodMessage","پروڈکٹ شامل ہوگئی۔");["prodName","prodBrand","prodPrice","prodDiscount","prodDesc","prodImage"].forEach(id=>$(id).value="");await loadMyProducts();await loadProducts();}catch(e){say("prodMessage",e.message)}};
+async function loadProducts(){try{const snap=await getDocs(query(collection(db,"products"),where("active","==",true)));allProducts=snap.docs.map(d=>({id:d.id,...d.data()}));renderProducts();renderCompanyProducts();}catch(e){$("homeProducts").textContent="پروڈکٹس لوڈ نہیں ہوئیں: "+e.message}}
+window.renderProducts=()=>{const term=$("searchInput")?.value.toLowerCase()||"";const list=allProducts.filter(p=>p.businessType!=="company"&&((p.name||"").toLowerCase().includes(term)||(p.brand||"").toLowerCase().includes(term))&&(!currentCat||(p.name+" "+(p.desc||"")).includes(currentCat)));$("homeProducts").innerHTML=list.map(productHTML).join("")||"<p>ابھی کوئی پروڈکٹ موجود نہیں۔</p>";};
+function renderCompanyProducts(){const isShop = userProfile && (userProfile.role==="shop" || currentUser?.email===ADMIN_EMAIL);if(!isShop){$("companyLockMsg").textContent="یہ پیج صرف دکانداروں کے لیے ہے۔ کسٹمر یہ مال نہیں دیکھ سکتا۔";$("companyProducts").innerHTML="<p>🔒 صرف دکاندار اس مال کو دیکھ سکتا ہے۔</p>";return;}$("companyLockMsg").textContent="تم دکاندار ہو، تم کمپنی سے سیدھا سستا مال خرید سکتے ہو۔";const list=allProducts.filter(p=>p.businessType==="company");$("companyProducts").innerHTML=list.map(productHTML).join("")||"<p>ابھی کمپنی کا کوئی مال نہیں ہے۔</p>";}
+window.loadCompanyProducts=renderCompanyProducts;
 function productHTML(p){
  const price=Number(p.price||0);const disc=Number(p.discount||0);const finalPrice=Math.max(0,price-disc);
  const offPerc=price>0&&disc>0?Math.round(disc/price*100):0;
  const isMine=currentUser && p.ownerUid===currentUser.uid;
  const img=p.image||"https://via.placeholder.com/300x300?text=No+Image";
+ const companyTag = p.businessType==="company" ? `<div style="background:#1976d2;color:#fff;font-size:11px;padding:3px 6px;border-radius:4px;display:inline-block">🏭 کمپنی مال - صرف دکاندار</div>` : "";
  return `<div class="product">
   <div class="product-img-wrap"><img src="${safe(img)}" alt="${safe(p.name)}" loading="lazy">${offPerc?`<span class="discount-badge">-${offPerc}%</span>`:""}</div>
   <div class="product-body">
    <h3>${safe(p.name)}</h3>
+   ${companyTag}
    <div class="shop-name">🏪 ${safe(p.shopName||"دکان")} • ${safe(p.brand||"")}</div>
    <div class="price-row"><span class="price">Rs. ${finalPrice}</span>${disc?`<span class="old-price">Rs. ${price}</span>`:""}</div>
    <div><span class="rating">⭐⭐⭐⭐⭐</span> <span class="sold">(100+ Sold)</span></div>
@@ -280,12 +310,12 @@ window.deleteMyBusiness=async()=>{try{if(!myBusiness) return;if(!confirm("کیا
 async function loadMyProducts(){const q=await getDocs(query(collection(db,"products"),where("ownerUid","==",currentUser.uid)));const items=q.docs.map(d=>({id:d.id,...d.data()}));$("myProducts").innerHTML=items.map(p=>{const price=Number(p.price||0);const disc=Number(p.discount||0);const finalPrice=Math.max(0,price-disc);const offPerc=price>0&&disc>0?Math.round(disc/price*100):0;return `<div class="product"><div class="product-img-wrap"><img src="${safe(p.image||"https://via.placeholder.com/300x300?text=No+Image")}">${offPerc?`<span class="discount-badge">-${offPerc}%</span>`:""}</div><div class="product-body"><h3>${safe(p.name)}</h3><div class="price-row"><span class="price">Rs. ${finalPrice}</span>${disc?`<span class="old-price">Rs. ${price}</span>`:""}</div><div class="mine-row"><button class="edit-btn" onclick="changePrice('${p.id}',${price})">✏️ قیمت</button><button class="del-btn" onclick="deleteProduct('${p.id}')">🗑️ ڈیلیٹ</button></div></div></div>`}).join("")||"<p>ابھی کوئی پروڈکٹ نہیں۔</p>";}
 async function loadMyPosts(){const q=await getDocs(query(collection(db,"posts"),where("ownerUid","==",currentUser.uid)));const items=q.docs.map(d=>({id:d.id,...d.data()}));$("myPosts").innerHTML=items.map(p=>`<div class="panel" style="display:flex;gap:12px">${p.image?`<img src="${safe(p.image)}" style="width:80px;height:80px;object-fit:cover;border-radius:10px">`:""}<div style="flex:1"><h3>${safe(p.title)}</h3><p>${safe(p.description)}</p><b>${({up:"قیمت میں اضافہ",down:"قیمت میں کمی",same:"قیمت برقرار",new:"نئی خبر"})[p.type]||"خبر"}</b><br><button class="del-btn" style="margin-top:8px;font-size:12px" onclick="deletePost('${p.id}')">🗑️ یہ خبر ڈیلیٹ کرو</button></div></div>`).join("")||"<p>ابھی کوئی خبر نہیں۔</p>";}
 window.changePrice=async(id,old)=>{const value=prompt("نئی قیمت درج کریں",old);if(value===null)return;const price=Number(value);if(!Number.isFinite(price)||price<=0)return alert("درست قیمت درج کریں۔");try{await updateDoc(doc(db,"products",id),{price});alert("قیمت تبدیل ہوگئی۔");await loadMyProducts();await loadProducts();}catch(e){alert("قیمت تبدیل نہیں ہوئی: "+e.message)}};
-window.placeOrder=async(id)=>{try{if(!currentUser)throw Error("آرڈر کے لیے گوگل سے کنیکٹ کریں۔");if(!isMembershipValid()){alert("پہلے 50 روپے والی ممبرشپ کرو، پھر آرڈر کر سکو گے۔");showPayPopup();return;}if(userProfile.role!=="customer")throw Error("آرڈر صرف کسٹمر اکاؤنٹ سے کیا جا سکتا ہے۔");const p=allProducts.find(x=>x.id===id);if(!p)throw Error("پروڈکٹ نہیں ملی۔");const qty=Number(prompt("کتنی مقدار چاہیے؟","1"));if(!Number.isInteger(qty)||qty<1)throw Error("درست مقدار درج کریں۔");const phone=prompt("اپنا فون نمبر درج کریں");if(!phone)throw Error("فون نمبر ضروری ہے۔");const price=Math.max(0,Number(p.price)-Number(p.discount||0));const total=price*qty;await addDoc(collection(db,"orders"),{productId:p.id,productName:p.name,price,qty,total,shopId:p.businessId||p.shopId,shopName:p.shopName,shopOwnerUid:p.ownerUid,buyerUid:currentUser.uid,buyerEmail:currentUser.email,phone,status:"pending",createdAt:serverTimestamp()});alert("آپ کا آرڈر بھیج دیا گیا۔ پورا مہینہ فری ہے۔");if(p.businessWhatsApp){const digits=String(p.businessWhatsApp).replace(/\D/g,"");if(digits)window.open("https://wa.me/"+digits+"?text="+encodeURIComponent("میں نے WE MARKET پر "+p.name+" کا آرڈر دیا ہے۔ کل: Rs "+total),"_blank");}}catch(e){alert(e.message)}};
+window.placeOrder=async(id)=>{try{if(!currentUser)throw Error("آرڈر کے لیے گوگل سے کنیکٹ کریں۔");const p=allProducts.find(x=>x.id===id);if(!p)throw Error("پروڈکٹ نہیں ملی۔");if(p.businessType==="company" && userProfile.role!=="shop" && currentUser.email!==ADMIN_EMAIL)throw Error("یہ کمپنی کا مال ہے، صرف دکاندار خرید سکتا ہے۔");if(p.businessType==="company" && !isMembershipValid()){alert("دکاندار کی ممبرشپ ختم ہے، پہلے 50 بھیجو۔");showPayPopup();return;}if(p.businessType!=="company" && userProfile.role!=="customer" && userProfile.role!=="shop")throw Error("آرڈر صرف کسٹمر یا دکاندار کر سکتا ہے۔");const qty=Number(prompt("کتنی مقدار چاہیے؟","1"));if(!Number.isInteger(qty)||qty<1)throw Error("درست مقدار درج کریں۔");const phone=prompt("اپنا فون نمبر درج کریں");if(!phone)throw Error("فون نمبر ضروری ہے۔");const price=Math.max(0,Number(p.price)-Number(p.discount||0));const total=price*qty;await addDoc(collection(db,"orders"),{productId:p.id,productName:p.name,price,qty,total,shopId:p.businessId||p.shopId,shopName:p.shopName,shopOwnerUid:p.ownerUid,buyerUid:currentUser.uid,buyerEmail:currentUser.email,phone,status:"pending",createdAt:serverTimestamp()});alert("آپ کا آرڈر بھیج دیا گیا۔ کسٹمر کے لیے فری ہے۔");if(p.businessWhatsApp){const digits=String(p.businessWhatsApp).replace(/\D/g,"");if(digits)window.open("https://wa.me/"+digits+"?text="+encodeURIComponent("میں نے WE MARKET پر "+p.name+" کا آرڈر دیا ہے۔ کل: Rs "+total),"_blank");}}catch(e){alert(e.message)}};
 async function loadMyOrders(){const buyer=await getDocs(query(collection(db,"orders"),where("buyerUid","==",currentUser.uid)));const seller=await getDocs(query(collection(db,"orders"),where("shopOwnerUid","==",currentUser.uid)));const docs=[...buyer.docs,...seller.docs];$("myOrders").innerHTML=docs.map(d=>{const o=d.data();return `<div class="panel"><b>${safe(o.productName)}</b><p>مقدار: ${safe(o.qty)} | کل: Rs ${safe(o.total)}</p><p>حالت: ${safe(o.status)}</p>${o.shopOwnerUid===currentUser.uid?`<button onclick="completeOrder('${d.id}')">مکمل کریں</button>`:""}</div>`;}).join("")||"ابھی کوئی آرڈر نہیں۔";}
 window.completeOrder=async id=>{try{await updateDoc(doc(db,"orders",id),{status:"completed"});await loadMyOrders();}catch(e){alert("آرڈر اپڈیٹ نہیں ہوا: "+e.message)}};
 async function loadBusinesses(){const [shops,companies]=await Promise.all([getDocs(collection(db,"shops")),getDocs(collection(db,"companies"))]);allBusinesses=[...shops.docs.map(d=>({...d.data(),id:d.id,type:"shop"})),...companies.docs.map(d=>({...d.data(),id:d.id,type:"company"}))];$("businessList").innerHTML=allBusinesses.map(b=>`<div class="product"><div class="product-body"><h3>${safe(b.name)}</h3><p>${safe(b.category||"")}</p><p>${safe(b.address||"")}</p><button onclick="openBusiness('${b.id}','${b.type}')">کاروبار دیکھیں</button></div></div>`).join("")||"ابھی کوئی کاروبار نہیں۔";}
 window.openBusiness=async(id,type)=>{const b=allBusinesses.find(x=>x.id===id&&x.type===type);if(!b)return;const q=await getDocs(query(collection(db,"products"),where("businessId","==",id),where("active","==",true)));const items=q.docs.map(d=>({id:d.id,...d.data()}));$("businessDetail").classList.remove("hidden");$("businessDetail").innerHTML=`<h2>${safe(b.name)}</h2><p>${safe(b.address)}</p><div class="grid">${items.map(productHTML).join("")||"ابھی کوئی پروڈکٹ نہیں۔"}</div>`;$("businessDetail").scrollIntoView({behavior:"smooth"});};
-window.addPost=async()=>{try{if(!isMembershipValid()){alert("ممبرشپ ختم ہے۔ پہلے 50 روپے بھیجو۔");showPayPopup();return;}if(!userProfile)throw Error("پہلے گوگل سے کنیکٹ کریں۔");if(!["shop","company"].includes(userProfile.role))throw Error("پوسٹ صرف دکاندار اور کمپنی کر سکتے ہیں۔");if(!myBusiness)throw Error("پہلے اپنا کاروبار بنائیں، پھر پوسٹ کریں۔");const title=$("postTitle").value.trim();const description=$("postDesc").value.trim();const type=$("postType").value;if(!title||!description)throw Error("عنوان اور تفصیل ضروری ہیں۔");say("postMessage","محفوظ ہو رہا ہے...");let image="";const file=$("postImage").files[0];if(file){image=await uploadImage(file);}await addDoc(collection(db,"posts"),{title,description,type,image,ownerUid:currentUser.uid,businessId:myBusiness.id,businessType:myBusiness.businessType,businessName:myBusiness.name,createdAt:serverTimestamp()});say("postMessage","✅ خبر شائع ہوگئی۔");$("postTitle").value="";$("postDesc").value="";$("postImage").value="";await loadPosts();await loadMyPosts();}catch(e){say("postMessage",e.message)}};
+window.addPost=async()=>{try{if(!isMembershipValid()){alert("ممبرشپ ختم ہے۔ پہلے "+currentFee()+" روپے بھیجو۔");showPayPopup();return;}if(!userProfile)throw Error("پہلے گوگل سے کنیکٹ کریں۔");if(!["shop","company"].includes(userProfile.role))throw Error("پوسٹ صرف دکاندار اور کمپنی کر سکتے ہیں۔");if(!myBusiness)throw Error("پہلے اپنا کاروبار بنائیں، پھر پوسٹ کریں۔");const title=$("postTitle").value.trim();const description=$("postDesc").value.trim();const type=$("postType").value;if(!title||!description)throw Error("عنوان اور تفصیل ضروری ہیں۔");say("postMessage","محفوظ ہو رہا ہے...");let image="";const file=$("postImage").files[0];if(file){image=await uploadImage(file);}await addDoc(collection(db,"posts"),{title,description,type,image,ownerUid:currentUser.uid,businessId:myBusiness.id,businessType:myBusiness.businessType,businessName:myBusiness.name,createdAt:serverTimestamp()});say("postMessage","✅ خبر شائع ہوگئی۔");$("postTitle").value="";$("postDesc").value="";$("postImage").value="";await loadPosts();await loadMyPosts();}catch(e){say("postMessage",e.message)}};
 async function loadPosts(){try{const snap=await getDocs(collection(db,"posts"));const posts=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));$("postsList").innerHTML=posts.map(p=>{const isMine=currentUser && p.ownerUid===currentUser.uid;return `<div class="panel" style="display:flex;gap:12px"><div style="flex:1">${p.image?`<img src="${safe(p.image)}" style="width:90px;height:90px;object-fit:cover;border-radius:10px">`:""}</div><div style="flex:3"><h3>${safe(p.title)}</h3><p>${safe(p.description)}</p><p class="muted">${safe(p.businessName||"")}</p><b>${({up:"قیمت میں اضافہ",down:"قیمت میں کمی",same:"قیمت برقرار",new:"نئی خبر"})[p.type]||"خبر"}</b>${isMine?`<br><button class="del-btn" style="margin-top:8px;font-size:12px" onclick="deletePost('${p.id}')">🗑️ ڈیلیٹ</button>`:""}</div></div>`}).join("")||"ابھی کوئی خبر نہیں۔";}catch(e){$("postsList").textContent="خبریں لوڈ نہیں ہوئیں: "+e.message}};
 window.startChat=async(ownerUid,ownerName)=>{try{if(!currentUser){$("googlePopup").classList.remove("hidden");return;}if(ownerUid===currentUser.uid){alert("اپنے آپ کو پیغام نہیں بھیج سکتے۔");return;}const members=[currentUser.uid,ownerUid].sort();const ref=await addDoc(collection(db,"chats"),{members,memberNames:{[currentUser.uid]:userProfile.name||currentUser.email,[ownerUid]:ownerName},lastMessage:"",updatedAt:serverTimestamp()});activeChat=ref.id;$("chatPage").classList.remove("hidden");if(unsubscribeChat)unsubscribeChat();unsubscribeChat=onSnapshot(query(collection(db,"chats",activeChat,"messages"),orderBy("createdAt")),s=>{$("chatMessages").innerHTML=s.docs.map(d=>{const m=d.data();return `<div class="msg ${m.senderUid===currentUser.uid?"mine":""}">${safe(m.text)}</div>`;}).join("");$("chatMessages").scrollTop=$("chatMessages").scrollHeight;},e=>alert("چیٹ لوڈ نہیں ہوئی: "+e.message));}catch(e){alert("چیٹ شروع نہیں ہوئی: "+e.message)}};
 window.sendMessage=async()=>{try{const text=$("chatText").value.trim();if(!text||!activeChat)return;await addDoc(collection(db,"chats",activeChat,"messages"),{senderUid:currentUser.uid,text,image:"",createdAt:serverTimestamp()});await updateDoc(doc(db,"chats",activeChat),{lastMessage:text,updatedAt:serverTimestamp()});$("chatText").value="";}catch(e){alert("پیغام نہیں بھیجا گیا: "+e.message)}};
