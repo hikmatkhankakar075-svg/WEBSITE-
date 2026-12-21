@@ -3,48 +3,47 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WE MARKET - Daraz Jaisa</title>
+<meta name="google" content="notranslate">
+<title>WE MARKET</title>
 <style>
 :root{--orange:#f57224;--dark:#1a1a2e;--bg:#f0f1f5;--daraz:#f85606}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,sans-serif;background:var(--bg);color:#222}
 button{cursor:pointer;border:0;border-radius:8px;padding:11px 16px;background:var(--daraz);color:#fff;font-weight:bold}
 input,select,textarea{width:100%;padding:12px;border:1px solid #e0e0e0;border-radius:8px;margin:6px 0;background:#fff;outline:none}
-/* DARAZ HEADER */
 header{background:#fff;padding:0;position:sticky;top:0;z-index:10;box-shadow:0 2px 8px #0001}
-.topbar{background:var(--daraz);color:#fff;padding:8px 4%;font-size:12px;display:flex;justify-content:space-between}
-.main-head{display:flex;align-items:center;gap:14px;padding:12px 4%;flex-wrap:wrap}
-.logo{font-size:28px;font-weight:900;color:var(--daraz)} .logo span{color:#222}
-.search-box{flex:1;min-width:200px;display:flex;background:#f5f5f5;border-radius:8px;overflow:hidden}
+.topbar{display:none}
+.main-head{display:flex;flex-direction:column;gap:10px;padding:12px 4%}
+.logo{font-size:28px;font-weight:900;color:var(--daraz);text-align:center;width:100%} .logo span{color:#222}
+.search-box{width:100%;display:flex;background:#f5f5f5;border-radius:8px;overflow:hidden}
 .search-box input{border-radius:0;margin:0;background:#f5f5f5;border:0}
-.search-box button{border-radius:0;background:var(--daraz)}
-nav{display:flex;gap:6px;flex-wrap:wrap}
-nav button{background:#f5f5f5;color:#333;font-size:13px;padding:10px 12px}
+.search-box button{border-radius:0;background:var(--daraz);width:90px;flex:none}
+nav{display:flex;gap:6px;flex-wrap:nowrap;overflow:auto;width:100%;padding-bottom:4px}
+nav button{background:#f5f5f5;color:#333;font-size:13px;padding:10px 12px;white-space:nowrap;flex:none}
 nav button.active{background:var(--daraz);color:#fff}
 main{max-width:1180px;margin:auto;padding:12px}
-.hero{background:linear-gradient(135deg,#f85606,#ff8a00);color:#fff;border-radius:12px;padding:26px 20px;display:flex;justify-content:space-between;align-items:center}
-.hero h1{font-size:28px;line-height:1.4}
-.hero p{opacity:.9;margin:10px 0;font-size:13px}
+.hero{background:linear-gradient(135deg,#f85606,#ff8a00);color:#fff;border-radius:12px;padding:22px 18px;display:flex;flex-direction:column;text-align:center;gap:10px;align-items:center}
+.hero h1{font-size:24px;line-height:1.5}
+.hero p{opacity:.9;margin:8px 0;font-size:13px}
 .hero button{background:#fff;color:var(--daraz)}
-.hero-img{font-size:64px}
+.hero-img{font-size:48px}
 .cats{display:flex;gap:8px;overflow:auto;padding:12px 2px}
-.cat{background:#fff;padding:10px 14px;border-radius:20px;white-space:nowrap;font-size:13px;box-shadow:0 1px 4px #0001;cursor:pointer;border:1px solid #eee}
+.cat{background:#fff;padding:10px 14px;border-radius:20px;white-space:nowrap;font-size:13px;box-shadow:0 1px 4px #0001;cursor:pointer;border:1px solid #eee;flex:none}
 .cat:hover{background:var(--daraz);color:#fff}
 .panel{background:#fff;padding:16px;border-radius:12px;margin:14px 0;box-shadow:0 1px 4px #0001}
 .hidden{display:none!important}
 .section-title{font-size:18px;font-weight:800;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
 .section-title span{font-size:12px;color:var(--daraz);font-weight:400}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-/* DARAZ CARD - YEHI MAIN HAI */
 .product{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 4px #0001;transition:.2s;cursor:pointer;position:relative;display:flex;flex-direction:column}
-.product:hover{box-shadow:0 6px 18px #0002;transform:translateY(-2px)}
+.product:hover{box-shadow:0 6px 18px #0002}
 .product-img-wrap{position:relative;width:100%;aspect-ratio:1/1;background:#f7f7f7;overflow:hidden}
 .product img{width:100%;height:100%;object-fit:cover}
 .discount-badge{position:absolute;top:8px;left:8px;background:#ff3b30;color:#fff;font-size:11px;font-weight:bold;padding:3px 7px;border-radius:4px}
 .product-body{padding:10px;display:flex;flex-direction:column;gap:4px;flex:1}
 .product h3{font-size:13px;line-height:1.4;height:36px;overflow:hidden;font-weight:400;color:#222}
 .shop-name{font-size:11px;color:#999;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.price-row{display:flex;align-items:center;gap:6px;margin-top:2px}
+.price-row{display:flex;align-items:center;gap:6px;margin-top:2px;flex-wrap:wrap}
 .price{color:var(--daraz);font-weight:900;font-size:16px}
 .old-price{color:#999;font-size:11px;text-decoration:line-through}
 .rating{font-size:11px;color:#f5a623}
@@ -72,12 +71,12 @@ main{max-width:1180px;margin:auto;padding:12px}
 .mine{background:#fff0e6;margin-right:auto}
 .chat-head{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid #eee}
 .shop-banner{background:linear-gradient(135deg,#f85606,#ff8a00);color:#fff;padding:20px;border-radius:12px;display:flex;gap:14px;align-items:center}
-.shop-banner img{width:70px;height:70px;border-radius:50%;object-fit:cover;border:3px solid #fff}
+.shop-banner img{width:70px;height:70px;border-radius:50%;object-fit:cover;border:3px solid #fff;flex:none}
 .shop-tabs{display:flex;gap:8px;margin-top:12px;overflow:auto}
-.shop-tabs button{background:#f0f0f0;color:#333}
+.shop-tabs button{background:#f0f0f0;color:#333;white-space:nowrap;flex:none}
 .shop-tabs button.active{background:#222;color:#fff}
 footer{text-align:center;padding:22px;color:#888;font-size:13px}
-@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}.hero h1{font-size:36px}#chatPage{left:16px;width:420px;right:auto}.grid{grid-template-columns:repeat(5,1fr)}}
+@media(min-width:700px){.main-head{flex-direction:row;align-items:center}.logo{width:auto;text-align:right}.search-box{flex:1}nav{width:auto;flex:none}.hero{flex-direction:row;text-align:right}.hero h1{font-size:32px}.grid{grid-template-columns:repeat(4,1fr)}#chatPage{left:16px;width:420px;right:auto}}
 @media(min-width:1000px){.grid{grid-template-columns:repeat(5,1fr)}}
 </style>
 </head>
@@ -97,10 +96,9 @@ footer{text-align:center;padding:22px;color:#888;font-size:13px}
   </div>
 </div>
 <header id="mainHeader">
- <div class="topbar"><span>🚚 تیز ڈیلیوری • 💯 اصلی سامان</span><span>WE MARKET</span></div>
  <div class="main-head">
   <div class="logo">WE <span>MARKET</span></div>
-  <div class="search-box"><input id="searchInput" placeholder="Daraz جیسے تلاش کریں... تالا، پائپ، تار، بلب..." oninput="renderProducts()"><button onclick="renderProducts()">🔍 تلاش</button></div>
+  <div class="search-box"><input id="searchInput" placeholder="تلاش کریں... تالا، پائپ، تار، بلب..." oninput="renderProducts()"><button onclick="renderProducts()">🔍 تلاش</button></div>
   <nav>
    <button onclick="showPage('home')" id="btn-home" class="active">ہوم</button>
    <button onclick="showPage('businesses')" id="btn-businesses">دکانیں</button>
@@ -196,7 +194,6 @@ async function uploadImage(file){if(!file)return "";if(!file.type.startsWith("im
 window.addProduct=async()=>{try{if(!myBusiness)throw Error("پہلے کاروبار بنائیں۔");const name=$("prodName").value.trim();const price=Number($("prodPrice").value);const discount=$("prodDiscount").value===""?0:Number($("prodDiscount").value);if(!name||!Number.isFinite(price)||price<=0)throw Error("پروڈکٹ کا نام اور درست قیمت درج کریں۔");if(!Number.isFinite(discount)||discount<0||discount>=price)throw Error("ڈسکاؤنٹ درست درج کریں۔");say("prodMessage","تصویر اپلوڈ ہو رہی ہے...");const image=await uploadImage($("prodImage").files[0]);await addDoc(collection(db,"products"),{name,price,discount,brand:$("prodBrand").value.trim(),desc:$("prodDesc").value.trim(),image,shopId:myBusiness.id,businessId:myBusiness.id,businessType:myBusiness.businessType,shopName:myBusiness.name,businessWhatsApp:myBusiness.whatsapp||"",ownerUid:currentUser.uid,active:true,createdAt:serverTimestamp()});say("prodMessage","پروڈکٹ شامل ہوگئی۔ نیچے تمہاری دکان میں نظر آئے گی۔");["prodName","prodBrand","prodPrice","prodDiscount","prodDesc","prodImage"].forEach(id=>$(id).value="");await loadMyProducts();await loadProducts();}catch(e){say("prodMessage",e.message)}};
 async function loadProducts(){try{const snap=await getDocs(query(collection(db,"products"),where("active","==",true)));allProducts=snap.docs.map(d=>({id:d.id,...d.data()}));renderProducts();}catch(e){$("homeProducts").textContent="پروڈکٹس لوڈ نہیں ہوئیں: "+e.message}}
 window.renderProducts=()=>{const term=$("searchInput")?.value.toLowerCase()||"";const list=allProducts.filter(p=>((p.name||"").toLowerCase().includes(term)||(p.brand||"").toLowerCase().includes(term))&&(!currentCat||(p.name+" "+(p.desc||"")).includes(currentCat)));$("homeProducts").innerHTML=list.map(productHTML).join("")||"<p>ابھی کوئی پروڈکٹ موجود نہیں۔</p>";};
-// DARAZ JESA CARD
 function productHTML(p){
  const price=Number(p.price||0);const disc=Number(p.discount||0);const finalPrice=Math.max(0,price-disc);
  const offPerc=price>0&&disc>0?Math.round(disc/price*100):0;
@@ -216,7 +213,7 @@ function productHTML(p){
 window.deleteProduct=async(id)=>{try{const p=allProducts.find(x=>x.id===id);if(p && p.ownerUid!==currentUser.uid) return alert("یہ تمہاری پروڈکٹ نہیں ہے۔");if(!confirm("کیا تم یہ پروڈکٹ ڈیلیٹ کرنا چاہتے ہو؟"))return;await deleteDoc(doc(db,"products",id));alert("پروڈکٹ ڈیلیٹ ہو گئی۔");await loadMyProducts();await loadProducts();}catch(e){alert("ڈیلیٹ نہیں ہوئی: "+e.message)}};
 window.deletePost=async(id)=>{try{if(!confirm("کیا تم یہ خبر ڈیلیٹ کرنا چاہتے ہو؟"))return;const snap=await getDoc(doc(db,"posts",id));if(snap.exists() && snap.data().ownerUid!==currentUser.uid) return alert("یہ تمہاری خبر نہیں ہے۔");await deleteDoc(doc(db,"posts",id));alert("خبر ڈیلیٹ ہو گئی۔");await loadMyPosts();await loadPosts();}catch(e){alert("ڈیلیٹ نہیں ہوئی: "+e.message)}};
 window.deleteMyBusiness=async()=>{try{if(!myBusiness) return;if(!confirm("کیا تم اپنی پوری دکان ڈیلیٹ کرنا چاہتے ہو؟"))return;const col=myBusiness.businessType==="shop"?"shops":"companies";await deleteDoc(doc(db,col,myBusiness.id));myBusiness=null;alert("دکان ڈیلیٹ ہو گئی۔");await loadAccount();}catch(e){alert("دکان ڈیلیٹ نہیں ہوئی: "+e.message)}};
-async function loadMyProducts(){const q=await getDocs(query(collection(db,"products"),where("ownerUid","==",currentUser.uid)));const items=q.docs.map(d=>({id:d.id,...d.data()}));allProducts=items; $("myProducts").innerHTML=items.map(p=>{const price=Number(p.price||0);const disc=Number(p.discount||0);const finalPrice=Math.max(0,price-disc);const offPerc=price>0&&disc>0?Math.round(disc/price*100):0;return `<div class="product"><div class="product-img-wrap"><img src="${safe(p.image||"https://via.placeholder.com/300x300?text=No+Image")}">${offPerc?`<span class="discount-badge">-${offPerc}%</span>`:""}</div><div class="product-body"><h3>${safe(p.name)}</h3><div class="price-row"><span class="price">Rs. ${finalPrice}</span>${disc?`<span class="old-price">Rs. ${price}</span>`:""}</div><div class="mine-row"><button class="edit-btn" onclick="changePrice('${p.id}',${price})">✏️ قیمت</button><button class="del-btn" onclick="deleteProduct('${p.id}')">🗑️ ڈیلیٹ</button></div></div></div>`}).join("")||"<p>ابھی کوئی پروڈکٹ نہیں۔</p>";}
+async function loadMyProducts(){const q=await getDocs(query(collection(db,"products"),where("ownerUid","==",currentUser.uid)));const items=q.docs.map(d=>({id:d.id,...d.data()}));$("myProducts").innerHTML=items.map(p=>{const price=Number(p.price||0);const disc=Number(p.discount||0);const finalPrice=Math.max(0,price-disc);const offPerc=price>0&&disc>0?Math.round(disc/price*100):0;return `<div class="product"><div class="product-img-wrap"><img src="${safe(p.image||"https://via.placeholder.com/300x300?text=No+Image")}">${offPerc?`<span class="discount-badge">-${offPerc}%</span>`:""}</div><div class="product-body"><h3>${safe(p.name)}</h3><div class="price-row"><span class="price">Rs. ${finalPrice}</span>${disc?`<span class="old-price">Rs. ${price}</span>`:""}</div><div class="mine-row"><button class="edit-btn" onclick="changePrice('${p.id}',${price})">✏️ قیمت</button><button class="del-btn" onclick="deleteProduct('${p.id}')">🗑️ ڈیلیٹ</button></div></div></div>`}).join("")||"<p>ابھی کوئی پروڈکٹ نہیں۔</p>";}
 async function loadMyPosts(){const q=await getDocs(query(collection(db,"posts"),where("ownerUid","==",currentUser.uid)));const items=q.docs.map(d=>({id:d.id,...d.data()}));$("myPosts").innerHTML=items.map(p=>`<div class="panel" style="display:flex;gap:12px">${p.image?`<img src="${safe(p.image)}" style="width:80px;height:80px;object-fit:cover;border-radius:10px">`:""}<div style="flex:1"><h3>${safe(p.title)}</h3><p>${safe(p.description)}</p><b>${({up:"قیمت میں اضافہ",down:"قیمت میں کمی",same:"قیمت برقرار",new:"نئی خبر"})[p.type]||"خبر"}</b><br><button class="del-btn" style="margin-top:8px;font-size:12px" onclick="deletePost('${p.id}')">🗑️ یہ خبر ڈیلیٹ کرو</button></div></div>`).join("")||"<p>ابھی کوئی خبر نہیں۔</p>";}
 window.changePrice=async(id,old)=>{const value=prompt("نئی قیمت درج کریں",old);if(value===null)return;const price=Number(value);if(!Number.isFinite(price)||price<=0)return alert("درست قیمت درج کریں۔");try{await updateDoc(doc(db,"products",id),{price});alert("قیمت تبدیل ہوگئی۔");await loadMyProducts();await loadProducts();}catch(e){alert("قیمت تبدیل نہیں ہوئی: "+e.message)}};
 window.placeOrder=async(id)=>{try{if(!currentUser)throw Error("آرڈر کے لیے گوگل سے کنیکٹ کریں۔");if(userProfile.role!=="customer")throw Error("آرڈر صرف کسٹمر اکاؤنٹ سے کیا جا سکتا ہے۔");const p=allProducts.find(x=>x.id===id);if(!p)throw Error("پروڈکٹ نہیں ملی۔");const qty=Number(prompt("کتنی مقدار چاہیے؟","1"));if(!Number.isInteger(qty)||qty<1)throw Error("درست مقدار درج کریں۔");const phone=prompt("اپنا فون نمبر درج کریں");if(!phone)throw Error("فون نمبر ضروری ہے۔");const price=Math.max(0,Number(p.price)-Number(p.discount||0));await addDoc(collection(db,"orders"),{productId:p.id,productName:p.name,price,qty,total:price*qty,shopId:p.businessId||p.shopId,shopName:p.shopName,shopOwnerUid:p.ownerUid,buyerUid:currentUser.uid,buyerEmail:currentUser.email,phone,status:"pending",createdAt:serverTimestamp()});alert("آپ کا آرڈر بھیج دیا گیا۔");if(p.businessWhatsApp){const digits=String(p.businessWhatsApp).replace(/\D/g,"");if(digits)window.open("https://wa.me/"+digits+"?text="+encodeURIComponent("میں نے WE MARKET پر "+p.name+" کا آرڈر دیا ہے۔"),"_blank");}}catch(e){alert(e.message)}};
