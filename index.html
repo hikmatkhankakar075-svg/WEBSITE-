@@ -9,6 +9,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,sans-serif;background:var(--bg);color:#222}
 button{cursor:pointer;border:0;border-radius:10px;padding:11px 16px;background:var(--orange);color:#fff;font-weight:bold}
+button:disabled{opacity:.6}
 input,select,textarea{width:100%;padding:12px;border:1px solid #e0e0e0;border-radius:10px;margin:6px 0;background:#fff;outline:none}
 header{background:#fff;padding:12px 4%;display:flex;align-items:center;gap:14px;flex-wrap:wrap;box-shadow:0 2px 10px #0001;position:sticky;top:0;z-index:10}
 .logo{font-size:26px;font-weight:900;color:var(--orange)} .logo span{color:var(--dark)}
@@ -41,7 +42,6 @@ main{max-width:1180px;margin:auto;padding:12px}
 .product .actions button{flex:1;font-size:11px;padding:8px 4px}
 .product .actions button:last-child{background:#fff;color:var(--orange);border:1px solid var(--orange)}
 .badge{background:#ffe8d6;color:#d35400;font-size:10px;padding:3px 7px;border-radius:20px;font-weight:bold}
-/* CHAT FIXED - MESSAGE JAGAH THEEK */
 #chatPage{position:fixed;bottom:0;left:0;right:0;z-index:99;background:#fff;border-radius:18px 18px 0 0;box-shadow:0 -5px 25px #0003;max-height:75vh;display:flex;flex-direction:column}
 .chatbox{height:280px;overflow:auto;padding:12px;background:#fafafa}
 .msg{background:#fff;padding:10px;border-radius:12px;margin:6px;max-width:85%;box-shadow:0 1px 3px #0001}
@@ -54,7 +54,6 @@ footer{text-align:center;padding:22px;color:#888;font-size:13px}
 </style>
 </head>
 <body>
-
 <header>
  <div class="logo">WE <span>MARKET</span></div>
  <div class="search-box"><input id="searchInput" placeholder="تلاش کریں... تالا، پائپ، تار، بلب، ٹوٹی..." oninput="renderProducts()"><button onclick="renderProducts()">تلاش</button></div>
@@ -66,7 +65,6 @@ footer{text-align:center;padding:22px;color:#888;font-size:13px}
   <button onclick="logout()" style="background:#fff;color:#333;border:1px solid #ddd">لاگ آؤٹ</button>
  </nav>
 </header>
-
 <main>
 <section id="authPage" class="auth-wrap">
  <h2 style="text-align:center;color:var(--orange)">WE MARKET میں خوش آمدید</h2>
@@ -76,7 +74,7 @@ footer{text-align:center;padding:22px;color:#888;font-size:13px}
   <p class="muted">اگر اکاؤنٹ پہلے سے ہے تو یہاں سے لاگ ان کرو، نیا مت بناؤ۔</p>
   <input id="loginEmail" type="email" placeholder="ای میل - جیسے hikmat@gmail.com">
   <input id="loginPassword" type="password" placeholder="پاس ورڈ">
-  <button onclick="login()" style="width:100%;margin-top:8px">لاگ اِن کریں</button>
+  <button id="loginBtn" onclick="login()" style="width:100%;margin-top:8px">لاگ اِن کریں</button>
   <p class="muted" style="text-align:center;margin-top:10px">نیا صارف ہیں؟ <a href="#" onclick="toggleAuth(true)">نیا اکاؤنٹ بنائیں</a></p>
  </div>
  <div class="auth-card hidden" id="signupBox">
@@ -86,12 +84,11 @@ footer{text-align:center;padding:22px;color:#888;font-size:13px}
   <input id="regPassword" type="password" placeholder="پاس ورڈ (6+ حروف)">
   <label>اکاؤنٹ کی قسم</label>
   <select id="regRole"><option value="customer">کسٹمر - خریدنے کے لیے</option><option value="shop">دکان - بیچنے کے لیے</option><option value="company">کمپنی</option></select>
-  <button onclick="signup()" style="width:100%;margin-top:8px">اکاؤنٹ بنائیں</button>
+  <button id="signupBtn" onclick="signup()" style="width:100%;margin-top:8px">اکاؤنٹ بنائیں</button>
   <p class="muted" style="text-align:center;margin-top:10px">پہلے سے اکاؤنٹ ہے؟ <a href="#" onclick="toggleAuth(false)">لاگ اِن کریں</a></p>
  </div>
  <p id="authMessage" class="muted" style="text-align:center;color:red"></p>
 </section>
-
 <section id="homePage" class="hidden">
  <div class="hero"><div><h1>ہارڈویئر، سینیٹری<br>اور الیکٹرانک سامان</h1><p>دکانوں سے براہ راست - تالا، پائپ، ٹوٹی، تار، بلب، اوزار سب کچھ</p><button onclick="document.getElementById('homeProducts').scrollIntoView({behavior:'smooth'})">ابھی خریدیں →</button></div><div class="hero-img">🔧</div></div>
  <div class="cats">
@@ -105,7 +102,6 @@ footer{text-align:center;padding:22px;color:#888;font-size:13px}
  </div>
  <div class="panel"><div class="section-title">🔥 آج کی بہترین ڈیلز</div><div id="homeProducts" class="grid"></div></div>
 </section>
-
 <section id="businessesPage" class="hidden"><div class="panel"><div class="section-title">🏪 ہارڈویئر دکانیں</div><div id="businessList" class="grid"></div></div><div id="businessDetail" class="panel hidden"></div></section>
 <section id="postsPage" class="hidden"><div class="panel"><div class="section-title">📰 کاروباری خبریں</div><div id="postsList"></div></div></section>
 <section id="accountPage" class="hidden">
@@ -116,17 +112,13 @@ footer{text-align:center;padding:22px;color:#888;font-size:13px}
  <div id="postForm" class="panel hidden"><h2>کاروباری خبر شائع کریں</h2><input id="postTitle" placeholder="عنوان"><select id="postType"><option value="up">قیمت میں اضافہ</option><option value="down">قیمت میں کمی</option><option value="same">قیمت برقرار</option><option value="new">نئی پروڈکٹ</option></select><textarea id="postDesc" placeholder="خبر کی تفصیل"></textarea><input id="postImage" type="file" accept="image/*"><button onclick="addPost()">خبر شائع کریں</button><p id="postMessage" class="muted"></p></div>
  <div class="panel"><h2>میرے آرڈرز</h2><div id="myOrders"></div></div>
 </section>
-
-<!-- CHAT - AB FIXED JAGAH PAR -->
 <section id="chatPage" class="hidden">
  <div class="chat-head"><b>💬 کسٹمر چیٹ</b><button onclick="closeChat()" style="background:#eee;color:#333;padding:6px 12px">✕ بند کریں</button></div>
  <div id="chatMessages" class="chatbox"></div>
  <div style="display:flex;gap:8px;padding:10px"><input id="chatText" placeholder="پیغام لکھیں..." style="margin:0"><button onclick="sendMessage()">بھیجیں</button></div>
 </section>
-
 </main>
 <footer>WE MARKET — ہارڈویئر • سینیٹری • الیکٹرانک • Made in Pakistan</footer>
-
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
 import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,onAuthStateChanged,signOut,setPersistence,browserLocalPersistence} from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
@@ -143,10 +135,50 @@ function showApp(){$("authPage").classList.add("hidden");showPage("home");}
 window.closeChat=()=>{$("chatPage").classList.add("hidden");};
 window.filterCat=c=>{currentCat=c;renderProducts();};
 window.showPage=page=>{["home","businesses","account","posts"].forEach(p=>$(p+"Page").classList.add("hidden"));$(page+"Page").classList.remove("hidden");document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));let b=$("btn-"+page);if(b)b.classList.add("active");if(page==="home")loadProducts();if(page==="businesses")loadBusinesses();if(page==="posts")loadPosts();if(page==="account")loadAccount();};
-window.signup=async()=>{try{const name=$("regName").value.trim();const email=$("regEmail").value.trim();const password=$("regPassword").value;const role=$("regRole").value;if(!name||name.includes("@"))throw Error("نام والی جگہ پر اپنا نام لکھیں، ای میل نہیں۔");if(!email||password.length<6)throw Error("ای میل اور کم از کم 6 حروف کا پاس ورڈ درج کریں۔");const cred=await createUserWithEmailAndPassword(auth,email,password);await setDoc(doc(db,"users",cred.user.uid),{uid:cred.user.uid,email,name,role,createdAt:serverTimestamp()});say("authMessage","اکاؤنٹ بن گیا!");}catch(e){if(e.code==="auth/email-already-in-use"){say("authMessage","یہ ای میل پہلے سے استعمال ہو چکا ہے۔ نیا اکاؤنٹ مت بناؤ، نیچے لاگ ان کرو۔");toggleAuth(false);}else say("authMessage",e.message)}};
-window.login=async()=>{try{await signInWithEmailAndPassword(auth,$("loginEmail").value.trim(),$("loginPassword").value);say("authMessage","لاگ اِن کامیاب");}catch(e){if(e.code==="auth/invalid-credential")say("authMessage","ای میل یا پاس ورڈ غلط ہے۔ یا پہلے اکاؤنٹ بناؤ۔");else say("authMessage",e.message)}};
+window.signup=async()=>{
+  const btn=$("signupBtn");btn.textContent="انتظار کریں...";btn.disabled=true;
+  try{
+    const name=$("regName").value.trim();const email=$("regEmail").value.trim();const password=$("regPassword").value;const role=$("regRole").value;
+    if(!name||name.includes("@"))throw Error("نام والی جگہ پر اپنا نام لکھیں، ای میل نہیں۔");
+    if(!email||password.length<6)throw Error("ای میل اور کم از کم 6 حروف کا پاس ورڈ درج کریں۔");
+    const cred=await createUserWithEmailAndPassword(auth,email,password);
+    await setDoc(doc(db,"users",cred.user.uid),{uid:cred.user.uid,email,name,role,createdAt:serverTimestamp()});
+    say("authMessage","اکاؤنٹ بن گیا!");
+  }catch(e){
+    if(e.code==="auth/email-already-in-use"){say("authMessage","یہ ای میل پہلے سے ہے۔ نیا مت بناؤ، لاگ ان کرو۔");toggleAuth(false);}
+    else say("authMessage",e.message);
+  }
+  btn.textContent="اکاؤنٹ بنائیں";btn.disabled=false;
+};
+window.login=async()=>{
+  const btn=$("loginBtn");btn.textContent="انتظار کریں...";btn.disabled=true;
+  try{
+    await signInWithEmailAndPassword(auth,$("loginEmail").value.trim(),$("loginPassword").value);
+    say("authMessage","لاگ اِن کامیاب");
+  }catch(e){
+    if(e.code==="auth/invalid-credential")say("authMessage","ای میل یا پاس ورڈ غلط ہے۔");
+    else say("authMessage",e.message);
+    btn.textContent="لاگ اِن کریں";btn.disabled=false;
+  }
+};
 window.logout=async()=>{if(unsubscribeChat)unsubscribeChat();await signOut(auth);};
-onAuthStateChanged(auth,async user=>{currentUser=user;if(!user){userProfile=null;myBusiness=null;showAuth();return;}try{const snap=await getDoc(doc(db,"users",user.uid));if(!snap.exists()){await signOut(auth);say("authMessage","اکاؤنٹ پروفائل موجود نہیں۔");return;}userProfile=snap.data();await loadMyBusiness();showApp();}catch(e){alert("اکاؤنٹ لوڈ نہیں ہوا: "+e.message)}});
+// *** LOGIN FIX - YAHAN SAB SE BARA FIX HAI ***
+onAuthStateChanged(auth,async user=>{
+  currentUser=user;
+  if(!user){userProfile=null;myBusiness=null;showAuth();const b=$("loginBtn");if(b){b.textContent="لاگ اِن کریں";b.disabled=false;}return;}
+  try{
+    let snap=await getDoc(doc(db,"users",user.uid));
+    if(!snap.exists()){
+      // Agar profile nahi hai to khud bana do, logout mat karo
+      const autoName=user.email.split("@")[0];
+      await setDoc(doc(db,"users",user.uid),{uid:user.uid,email:user.email,name:autoName,role:"customer",createdAt:serverTimestamp()});
+      snap=await getDoc(doc(db,"users",user.uid));
+    }
+    userProfile=snap.data();
+    await loadMyBusiness();
+    showApp();
+  }catch(e){say("authMessage","اکاؤنٹ لوڈ نہیں ہوا: "+e.message);const b=$("loginBtn");if(b){b.textContent="لاگ اِن کریں";b.disabled=false;}}
+});
 async function loadMyBusiness(){myBusiness=null;for(const col of ["shops","companies"]){const q=await getDocs(query(collection(db,col),where("ownerUid","==",currentUser.uid)));if(!q.empty){myBusiness={...q.docs[0].data(),id:q.docs[0].id,businessType:col==="shops"?"shop":"company"};break;}}}
 async function loadAccount(){if(!currentUser)return;$("profileInfo").innerHTML=`<p>نام: ${safe(userProfile.name)}</p><p>ای میل: ${safe(currentUser.email)}</p><p>اکاؤنٹ: ${safe(userProfile.role)}</p>`;const isBusiness=["shop","company"].includes(userProfile.role);$("businessForm").classList.toggle("hidden",!isBusiness||!!myBusiness);$("productForm").classList.toggle("hidden",!myBusiness);$("myProductsBox").classList.toggle("hidden",!myBusiness);$("postForm").classList.toggle("hidden",!myBusiness);if(myBusiness){await loadMyProducts();await loadMyOrders();}}
 window.createBusiness=async()=>{try{if(!["shop","company"].includes(userProfile.role))throw Error("صرف دکان یا کمپنی اکاؤنٹ کاروبار بنا سکتا ہے۔");if(myBusiness)throw Error("کاروبار پہلے سے موجود ہے۔");const data={name:$("bizName").value.trim(),phone:$("bizPhone").value.trim(),whatsapp:$("bizWhatsApp").value.trim(),address:$("bizAddress").value.trim(),category:$("bizCategory").value.trim(),ownerUid:currentUser.uid,ownerType:userProfile.role,createdAt:serverTimestamp()};if(!data.name||!data.phone||!data.address)throw Error("نام، فون اور پتہ ضروری ہیں۔");const col=userProfile.role==="shop"?"shops":"companies";const ref=await addDoc(collection(db,col),data);myBusiness={...data,id:ref.id,businessType:userProfile.role};say("bizMessage","کاروبار محفوظ ہوگیا۔");await loadAccount();}catch(e){say("bizMessage",e.message)}};
