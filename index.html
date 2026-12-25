@@ -1,133 +1,162 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ur" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WE MARKET - Sab Kuch Ek Jagah</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WE MARKET - ہارڈویئر، سینیٹری، الیکٹرانک</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-body{background:#000;color:#fff}
-a{color:#e11d48;text-decoration:none}
-nav{display:flex;justify-content:space-between;align-items:center;padding:18px 5%;border-bottom:1px solid #e11d48;position:fixed;top:0;left:0;right:0;background:#000;z-index:100}
-.logo{font-size:26px;font-weight:900;letter-spacing:1px;color:#fff}
-.logo span{color:#e11d48}
-nav ul{display:flex;gap:22px;list-style:none}
-nav ul li a{color:#fff;font-size:14px}
-nav ul li a:hover{color:#e11d48}
-.btn-red{background:linear-gradient(135deg,#e11d48,#ff2d55,#9f1239);color:#fff!important;padding:11px 22px;border-radius:30px;font-weight:700;border:none;cursor:pointer}
-.hero{min-height:95vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:120px 5% 50px;background:radial-gradient(circle at top,#2a0008 0%,#000 60%)}
-.hero small{color:#e11d48;letter-spacing:4px;font-size:12px}
-.line{width:80px;height:2px;background:#e11d48;margin:18px auto}
-.hero h1{font-size:56px;line-height:1.1}
-.hero h1 span{color:#e11d48}
-.hero p{max-width:650px;color:#ccc;line-height:1.7;margin:18px 0 25px}
-.search{width:100%;max-width:550px;display:flex;background:#111;border:1px solid #e11d48;border-radius:30px;overflow:hidden}
-.search input{flex:1;background:transparent;border:none;color:#fff;padding:14px 20px;outline:none}
-.search button{background:#e11d48;color:#fff;border:none;padding:0 25px;font-weight:700;cursor:pointer}
-.free-tag{margin-top:15px;color:#22c55e;font-weight:700;font-size:14px}
-.section{padding:65px 5%}
-.section h2{text-align:center;font-size:32px}
-.section h2 span{color:#e11d48}
-.sub{text-align:center;color:#aaa;margin:10px 0 35px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;max-width:1100px;margin:auto}
-.card{background:#0a0a0a;border:1px solid #222;padding:26px;border-radius:16px;text-align:center}
-.card:hover{border-color:#e11d48;transform:translateY(-5px);transition:.3s}
-.card h3{margin:12px 0 8px}
-.card p{color:#bbb;font-size:14px;line-height:1.6}
-.price{color:#e11d48;font-size:22px;font-weight:900;margin:12px 0}
-.price small{color:#aaa;font-size:12px;font-weight:400}
-.list-box{max-width:900px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:15px}
-.shop{background:#0a0a0a;border:1px solid #222;border-radius:14px;padding:18px}
-.shop b{color:#fff}
-.shop p{color:#aaa;font-size:13px;margin:6px 0}
-.shop span{color:#e11d48;font-size:13px;font-weight:700}
-.trans-box{max-width:600px;margin:30px auto;background:#0a0a0a;border:1px solid #e11d48;border-radius:20px;padding:28px;text-align:center}
-.trans-box input,.trans-box select{width:100%;background:#000;border:1px solid #333;color:#fff;padding:13px;border-radius:10px;margin:8px 0;outline:none}
-.trans-box input:focus,.trans-box select:focus{border-color:#e11d48}
-#msg{margin-top:12px;font-weight:700;min-height:22px}
-.ok{color:#22c55e}.err{color:#ff2d55}
-footer{text-align:center;padding:22px;color:#777;border-top:1px solid #222;font-size:13px}
-@media(max-width:600px){.hero h1{font-size:36px} nav ul{display:none}}
+:root{--orange:#e10600;--dark:#000000;--bg:#f2f3f7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:var(--bg);color:#222}
+button{cursor:pointer;border:0;border-radius:10px;padding:11px 16px;background:var(--orange);color:#fff;font-weight:bold}
+input,select,textarea{width:100%;padding:12px;border:1px solid #e0e0e0;border-radius:10px;margin:6px 0;background:#fff;outline:none}
+header{background:#000;padding:12px 4%;display:flex;align-items:center;gap:14px;flex-wrap:wrap;box-shadow:0 2px 10px #0001;position:sticky;top:0;z-index:10}
+.logo{font-size:26px;font-weight:900;color:var(--orange)} .logo span{color:#fff}
+.search-box{flex:1;min-width:200px;display:flex}
+.search-box input{border-radius:10px 0 0 10px;margin:0;border:2px solid var(--orange)}
+.search-box button{border-radius:0 10px 10px 0}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button{background:#222;color:#fff;font-size:13px;padding:10px 12px}
+nav button.active{background:var(--orange);color:#fff}
+main{max-width:1180px;margin:auto;padding:12px}
+.hero{background:linear-gradient(135deg,#000000,#e10600);color:#fff;border-radius:18px;padding:26px 20px;display:flex;justify-content:space-between;align-items:center}
+.hero h1{font-size:28px;line-height:1.4}
+.hero p{opacity:.9;margin:10px 0;font-size:13px}
+.hero button{background:#fff;color:var(--orange)}
+.hero-img{font-size:64px}
+.cats{display:flex;gap:10px;overflow:auto;padding:12px 2px}
+.cat{background:#fff;padding:11px 15px;border-radius:20px;white-space:nowrap;font-size:13px;box-shadow:0 1px 5px #0001;cursor:pointer}
+.cat:hover{background:var(--orange);color:#fff}
+.panel{background:#fff;padding:16px;border-radius:16px;margin:14px 0;box-shadow:0 2px 10px #00000006}
+.hidden{display:none!important}
+.section-title{font-size:18px;font-weight:800;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.product{background:#fff;border:1px solid #f0f0f0;border-radius:14px;padding:8px;overflow:hidden}
+.product img{width:100%;height:110px;object-fit:cover;background:#f7f7f7;border-radius:10px}
+.product h3{font-size:13px;margin:7px 0 3px;height:36px;overflow:hidden}
+.price{color:var(--orange);font-weight:900;font-size:16px}
+.old-price{color:#999;font-size:11px;text-decoration:line-through}
+.muted{color:#888;font-size:11px}
+.product .actions{display:flex;gap:5px;margin-top:8px}
+.product .actions button{flex:1;font-size:11px;padding:8px 4px}
+.product .actions button:last-child{background:#fff;color:var(--orange);border:1px solid var(--orange)}
+.badge{background:#ffe5e5;color:#e10600;font-size:10px;padding:3px 7px;border-radius:20px;font-weight:bold}
+#chatPage{position:fixed;bottom:0;left:0;right:0;z-index:99;background:#fff;border-radius:18px 18px 0 0;box-shadow:0 -5px 25px #0003;max-height:75vh;display:flex;flex-direction:column}
+.chatbox{height:280px;overflow:auto;padding:12px;background:#fafafa}
+.msg{background:#fff;padding:10px;border-radius:12px;margin:6px;max-width:85%;box-shadow:0 1px 3px #0001}
+.mine{background:#ffe5e5;margin-right:auto}
+.chat-head{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid #eee}
+.auth-wrap{max-width:420px;margin:25px auto}
+.auth-card{background:#fff;padding:22px;border-radius:18px;box-shadow:0 8px 30px #0002}
+footer{text-align:center;padding:22px;color:#888;font-size:13px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}.product img{height:150px}.hero h1{font-size:36px}#chatPage{left:auto;width:420px;right:16px;bottom:16px;border-radius:18px}}
 </style>
 </head>
 <body>
-
-<nav>
-<div class="logo">WE <span>MARKET</span></div>
-<ul><li><a href="#home">HOME</a></li><li><a href="#shops">DUKAAN</a></li><li><a href="#workers">PLUMBER</a></li><li><a href="#fees">FEES</a></li></ul>
-<a href="#fees" class="btn-red">APNI DUKAAN BANAO</a>
-</nav>
-
-<section class="hero" id="home">
-<small>PAKISTAN KA APNA MARKET</small>
-<div class="line"></div>
-<h1>WE <span>MARKET</span><br>SAB KUCH EK JAGAH</h1>
-<p>Dukaan, Company, Plumber, Electrician - Sab yahan milega. Dekhna bilkul <b style="color:#22c55e">FREE</b> hai. Sirf apni dukaan banane wale ko fees deni hai.</p>
-<div class="search"><input type="text" id="searchInput" placeholder="Kya chahiye? Dukaan, Plumber, Company..."><button onclick="doSearch()">SEARCH</button></div>
-<div class="free-tag">✔ Dekhna FREE hai - Koi paisa nahi</div>
+<header>
+ <div class="logo">WE <span>MARKET</span></div>
+ <div class="search-box"><input id="searchInput" placeholder="تلاش کریں... تالا، پائپ، تار، بلب، ٹوٹی..." oninput="renderProducts()"><button onclick="renderProducts()">تلاش</button></div>
+ <nav>
+  <button onclick="showPage('home')" id="btn-home" class="active">ہوم</button>
+  <button onclick="showPage('businesses')" id="btn-businesses">دکانیں</button>
+  <button onclick="showPage('posts')" id="btn-posts">خبریں</button>
+  <button onclick="showPage('account')" id="btn-account">میرا اکاؤنٹ</button>
+  <button onclick="logout()" style="background:#fff;color:#333;border:1px solid #ddd">لاگ آؤٹ</button>
+ </nav>
+</header>
+<main>
+<section id="authPage" class="auth-wrap">
+ <h2 style="text-align:center;color:var(--orange)">WE MARKET میں خوش آمدید</h2>
+ <p style="text-align:center;color:#888;font-size:13px;margin:8px 0">ہارڈویئر • سینیٹری • الیکٹرانک</p>
+ <div class="auth-card" id="loginBox">
+  <h3>لاگ اِن کریں</h3>
+  <p class="muted">اگر اکاؤنٹ پہلے سے ہے تو یہاں سے لاگ ان کرو، نیا مت بناؤ۔</p>
+  <input id="loginEmail" type="email" placeholder="ای میل - جیسے hikmat@gmail.com">
+  <input id="loginPassword" type="password" placeholder="پاس ورڈ">
+  <button onclick="login()" style="width:100%;margin-top:8px">لاگ اِن کریں</button>
+  <p class="muted" style="text-align:center;margin-top:10px">نیا صارف ہیں؟ <a href="#" onclick="toggleAuth(true)">نیا اکاؤنٹ بنائیں</a></p>
+ </div>
+ <div class="auth-card hidden" id="signupBox">
+  <h3>نیا اکاؤنٹ بنائیں - صرف ایک بار</h3>
+  <input id="regName" placeholder="آپ کا پورا نام - یہاں نام لکھیں، ای میل نہیں">
+  <input id="regEmail" type="email" placeholder="ای میل">
+  <input id="regPassword" type="password" placeholder="پاس ورڈ (6+ حروف)">
+  <label>اکاؤنٹ کی قسم</label>
+  <select id="regRole"><option value="customer">کسٹمر - خریدنے کے لیے</option><option value="shop">دکان - بیچنے کے لیے</option><option value="company">کمپنی</option></select>
+  <button onclick="signup()" style="width:100%;margin-top:8px">اکاؤنٹ بنائیں</button>
+  <p class="muted" style="text-align:center;margin-top:10px">پہلے سے اکاؤنٹ ہے؟ <a href="#" onclick="toggleAuth(false)">لاگ اِن کریں</a></p>
+ </div>
+ <p id="authMessage" class="muted" style="text-align:center;color:red"></p>
 </section>
-
-<section class="section" id="shops">
-<h2>AAJ KI <span>DUKAANEIN</span></h2>
-<p class="sub">Sab dekh sakte hain - FREE</p>
-<div class="list-box">
-<div class="shop"><b>🏪 Ahmed Mobile Shop - Sukkur</b><p>Mobile, Cover, Charger - Sab kuch</p><span>📞 0300-1234567 | Dekho →</span></div>
-<div class="shop"><b>👗 Kakar Cloth House - Quetta</b><p>Kapre, Shalwar Kameez, Shawl</p><span>📞 0333-7654321 | Dekho →</span></div>
-<div class="shop"><b>🍔 Quetta Hotel - Karachi</b><p>Khaana, Sajji, Karahi</p><span>📞 0312-9876543 | Dekho →</span></div>
-</div>
+<section id="homePage" class="hidden">
+ <div class="hero"><div><h1>ہارڈویئر، سینیٹری<br>اور الیکٹرانک سامان</h1><p>دکانوں سے براہ راست - تالا، پائپ، ٹوٹی، تار، بلب، اوزار سب کچھ</p><button onclick="document.getElementById('homeProducts').scrollIntoView({behavior:'smooth'})">ابھی خریدیں →</button></div><div class="hero-img">🔧</div></div>
+ <div class="cats">
+  <div class="cat" onclick="filterCat('')">✨ سب کچھ</div>
+  <div class="cat" onclick="filterCat('تالا')">🔒 تالے</div>
+  <div class="cat" onclick="filterCat('پائپ')">🚰 پائپ / سینیٹری</div>
+  <div class="cat" onclick="filterCat('ٹوٹی')">🚿 ٹوٹی / نلکا</div>
+  <div class="cat" onclick="filterCat('تار')">🔌 تار / الیکٹرانک</div>
+  <div class="cat" onclick="filterCat('بلب')">💡 بلب / لائٹ</div>
+  <div class="cat" onclick="filterCat('اوزار')">🛠️ اوزار</div>
+ </div>
+ <div class="panel"><div class="section-title">🔥 آج کی بہترین ڈیلز</div><div id="homeProducts" class="grid"></div></div>
 </section>
-
-<section class="section" id="workers">
-<h2>PLUMBER / <span>KARIGAR</span></h2>
-<p class="sub">Kaam karwana hai? Inko call karo - Dekhna FREE hai</p>
-<div class="list-box">
-<div class="shop"><b>🔧 Ali Plumber - Sukkur</b><p>Plumber - 10 saal tajurba | Fees Paid ✔</p><span>Rs 500 / Kaam | Call Karo</span></div>
-<div class="shop"><b>⚡ Usman Electrician - Quetta</b><p>Electrician - Ghar ki wiring | Fees Paid ✔</p><span>Rs 800 / Kaam | Call Karo</span></div>
-<div class="shop"><b>🔨 Bilal Mistri - Karachi</b><p>Mistri - Ghar banana | Fees Paid ✔</p><span>Rs 1500 / Din | Call Karo</span></div>
-</div>
+<section id="businessesPage" class="hidden"><div class="panel"><div class="section-title">🏪 ہارڈویئر دکانیں</div><div id="businessList" class="grid"></div></div><div id="businessDetail" class="panel hidden"></div></section>
+<section id="postsPage" class="hidden"><div class="panel"><div class="section-title">📰 کاروباری خبریں</div><div id="postsList"></div></div></section>
+<section id="accountPage" class="hidden">
+ <div class="panel"><h2>میرا اکاؤنٹ</h2><div id="profileInfo"></div></div>
+ <div id="businessForm" class="panel hidden"><h2>اپنا کاروبار بنائیں</h2><input id="bizName" placeholder="دکان یا کمپنی کا نام"><input id="bizPhone" placeholder="فون نمبر"><input id="bizWhatsApp" placeholder="واٹس ایپ نمبر (اختیاری)"><input id="bizAddress" placeholder="پتہ"><input id="bizCategory" placeholder="مثال: ہارڈویئر، سینیٹری، الیکٹرانک"><button onclick="createBusiness()">کاروبار محفوظ کریں</button><p id="bizMessage" class="muted"></p></div>
+ <div id="productForm" class="panel hidden"><h2>نئی پروڈکٹ شامل کریں</h2><input id="prodName" placeholder="پروڈکٹ کا نام - جیسے تالا، پائپ"><input id="prodBrand" placeholder="برانڈ"><input id="prodPrice" type="number" placeholder="قیمت"><input id="prodDiscount" type="number" placeholder="ڈسکاؤنٹ (اختیاری)"><textarea id="prodDesc" placeholder="تفصیل"></textarea><label>تصویر</label><input id="prodImage" type="file" accept="image/*"><button onclick="addProduct()">پروڈکٹ محفوظ کریں</button><p id="prodMessage" class="muted"></p></div>
+ <div id="myProductsBox" class="panel hidden"><h2>میری پروڈکٹس</h2><div id="myProducts" class="grid"></div></div>
+ <div id="postForm" class="panel hidden"><h2>کاروباری خبر شائع کریں</h2><input id="postTitle" placeholder="عنوان"><select id="postType"><option value="up">قیمت میں اضافہ</option><option value="down">قیمت میں کمی</option><option value="same">قیمت برقرار</option><option value="new">نئی پروڈکٹ</option></select><textarea id="postDesc" placeholder="خبر کی تفصیل"></textarea><input id="postImage" type="file" accept="image/*"><button onclick="addPost()">خبر شائع کریں</button><p id="postMessage" class="muted"></p></div>
+ <div class="panel"><h2>میرے آرڈرز</h2><div id="myOrders"></div></div>
 </section>
-
-<section class="section" id="fees">
-<h2>APNI DUKAAN <span>BANAO - FEES</span></h2>
-<p class="sub">Dekhna FREE hai, Banana PAID hai. Fees do, phir apni dukaan banao.</p>
-<div class="grid">
-<div class="card"><div style="font-size:40px">🏪</div><h3>DUKAAN</h3><p>Apni dukaan banao, apni cheezein lagao, log dekhenge aur order karenge.</p><div class="price">Rs 1,000 <small>/ Mahina</small></div><p>Ya Rs 10,000 / Saal</p><button class="btn-red" onclick="selectPlan('DUKAAN - Rs 1000')">DUKAAN BANAO →</button></div>
-<div class="card" style="border-color:#e11d48"><div style="font-size:40px">🏢</div><h3>COMPANY</h3><p>Apni company ka page banao, logo, kaam, sab kuch dikhao.</p><div class="price">Rs 2,000 <small>/ Mahina</small></div><p>Ya Rs 20,000 / Saal</p><button class="btn-red" onclick="selectPlan('COMPANY - Rs 2000')">COMPANY BANAO →</button></div>
-<div class="card"><div style="font-size:40px">🔧</div><h3>PLUMBER / KARIGAR</h3><p>Apna profile banao. Jab tak fees nahi doge, log tumko nahi dekh payenge.</p><div class="price">Rs 500 <small>/ Mahina</small></div><p>Ya Rs 5,000 / Saal</p><button class="btn-red" onclick="selectPlan('PLUMBER - Rs 500')">KAAM SHURU KARO →</button></div>
-</div>
-
-<div class="trans-box">
-<h3>PAYMENT - Transaction ID Bhejo</h3>
-<p style="color:#aaa;font-size:13px;margin:8px 0">Pehle JazzCash / Easypaisa par paisa bhejo, phir ID yahan likho. <b style="color:#fff">Ek ID sirf ek baar chalegi.</b></p>
-<select id="plan"><option>DUKAAN - Rs 1000</option><option>COMPANY - Rs 2000</option><option>PLUMBER - Rs 500</option></select>
-<input type="text" id="txid" placeholder="Transaction ID Likho - Jese 9X7T2K...">
-<input type="text" id="name" placeholder="Apna Naam">
-<input type="text" id="phone" placeholder="WhatsApp Number">
-<button class="btn-red" style="width:100%;padding:14px;font-size:16px" onclick="checkTx()">VERIFY & ACTIVE KARO →</button>
-<div id="msg"></div>
-<p style="color:#666;font-size:11px;margin-top:10px">Note: Agar wahi ID dobara likhoge to system rok dega - "Ye ID pehle hi use ho chuki hai"</p>
-</div>
+<section id="chatPage" class="hidden">
+ <div class="chat-head"><b>💬 کسٹمر چیٹ</b><button onclick="closeChat()" style="background:#eee;color:#333;padding:6px 12px">✕ بند کریں</button></div>
+ <div id="chatMessages" class="chatbox"></div>
+ <div style="display:flex;gap:8px;padding:10px"><input id="chatText" placeholder="پیغام لکھیں..." style="margin:0"><button onclick="sendMessage()">بھیجیں</button></div>
 </section>
-
-<footer>© 2026 WE MARKET | Dekhna FREE hai - Banana PAID hai | All Rights Reserved</footer>
-
-<script>
-let usedIDs = JSON.parse(localStorage.getItem("weMarketTx") || "[]");
-function selectPlan(p){ document.getElementById("plan").value = p; document.getElementById("txid").scrollIntoView({behavior:"smooth"}); }
-function doSearch(){ let v=document.getElementById("searchInput").value; if(v=="") alert("Kuch likho - Jese Plumber"); else alert("Search ho raha hai: "+v+" - Sab FREE me dikhega"); }
-function checkTx(){
-  let tx=document.getElementById("txid").value.trim().toUpperCase();
-  let name=document.getElementById("name").value.trim();
-  let phone=document.getElementById("phone").value.trim();
-  let plan=document.getElementById("plan").value;
-  let msg=document.getElementById("msg");
-  if(tx.length<6){msg.className="err";msg.innerText="❌ ID bohat choti hai, poori ID likho.";return;}
-  if(name==""||phone==""){msg.className="err";msg.innerText="❌ Naam aur Number bhi likho.";return;}
-  if(usedIDs.includes(tx)){msg.className="err";msg.innerText="❌ YE ID PEHLE HI USE HO CHUKI HAI! Dobara nahi chalegi.";return;}
-  usedIDs.push(tx); localStorage.setItem("weMarketTx", JSON.stringify(usedIDs));
-  msg.className="ok"; msg.innerText="✅ Mubarak ho "+name+"! Aapka "+plan+" ACTIVE ho gaya. ID: "+tx;
-  document.getElementById("txid").value=""; document.getElementById("name").value=""; document.getElementById("phone").value="";
-}
+</main>
+<footer>WE MARKET — ہارڈویئر • سینیٹری • الیکٹرانک • Made in Pakistan</footer>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,onAuthStateChanged,signOut,setPersistence,browserLocalPersistence} from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+import {getFirestore,collection,addDoc,getDocs,doc,getDoc,setDoc,query,where,serverTimestamp,onSnapshot,updateDoc,orderBy} from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+const firebaseConfig={apiKey:"AIzaSyCqaDJE3ZLvOP59hnjaA0Zy4KpglutvSBI",authDomain:"we-website-e1765.firebaseapp.com",projectId:"we-website-e1765",storageBucket:"we-website-e1765.firebasestorage.app",messagingSenderId:"523904668653",appId:"1:523904668653:web:fd682f5a94d89553274de4",measurementId:"G-HM5G89KQNG"};
+const app=initializeApp(firebaseConfig);const auth=getAuth(app);const db=getFirestore(app);setPersistence(auth,browserLocalPersistence);
+const CLOUD_NAME="mnlumxj6";const UPLOAD_PRESET="we_products";
+let currentUser=null,userProfile=null,myBusiness=null,allProducts=[],allBusinesses=[],activeChat=null,unsubscribeChat=null,currentCat="";
+const $=id=>document.getElementById(id);const say=(id,text)=>$(id).textContent=text;
+function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+window.toggleAuth=signup=>{$("signupBox").classList.toggle("hidden",!signup);$("loginBox").classList.toggle("hidden",signup);say("authMessage","");};
+function showAuth(){$("authPage").classList.remove("hidden");["home","businesses","account","posts"].forEach(p=>$(p+"Page").classList.add("hidden"));closeChat();}
+function showApp(){$("authPage").classList.add("hidden");showPage("home");}
+window.closeChat=()=>{$("chatPage").classList.add("hidden");};
+window.filterCat=c=>{currentCat=c;renderProducts();};
+window.showPage=page=>{["home","businesses","account","posts"].forEach(p=>$(p+"Page").classList.add("hidden"));$(page+"Page").classList.remove("hidden");document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));let b=$("btn-"+page);if(b)b.classList.add("active");if(page==="home")loadProducts();if(page==="businesses")loadBusinesses();if(page==="posts")loadPosts();if(page==="account")loadAccount();};
+window.signup=async()=>{try{const name=$("regName").value.trim();const email=$("regEmail").value.trim();const password=$("regPassword").value;const role=$("regRole").value;if(!name||name.includes("@"))throw Error("نام والی جگہ پر اپنا نام لکھیں، ای میل نہیں۔");if(!email||password.length<6)throw Error("ای میل اور کم از کم 6 حروف کا پاس ورڈ درج کریں۔");const cred=await createUserWithEmailAndPassword(auth,email,password);await setDoc(doc(db,"users",cred.user.uid),{uid:cred.user.uid,email,name,role,createdAt:serverTimestamp()});say("authMessage","اکاؤنٹ بن گیا!");}catch(e){if(e.code==="auth/email-already-in-use"){say("authMessage","یہ ای میل پہلے سے استعمال ہو چکا ہے۔ نیا اکاؤنٹ مت بناؤ، نیچے لاگ ان کرو۔");toggleAuth(false);}else say("authMessage",e.message)}};
+window.login=async()=>{try{await signInWithEmailAndPassword(auth,$("loginEmail").value.trim(),$("loginPassword").value);say("authMessage","لاگ اِن کامیاب");}catch(e){if(e.code==="auth/invalid-credential")say("authMessage","ای میل یا پاس ورڈ غلط ہے۔ یا پہلے اکاؤنٹ بناؤ۔");else say("authMessage",e.message)}};
+window.logout=async()=>{if(unsubscribeChat)unsubscribeChat();await signOut(auth);};
+onAuthStateChanged(auth,async user=>{currentUser=user;if(!user){userProfile=null;myBusiness=null;showAuth();return;}try{const snap=await getDoc(doc(db,"users",user.uid));if(!snap.exists()){await signOut(auth);say("authMessage","اکاؤنٹ پروفائل موجود نہیں۔");return;}userProfile=snap.data();await loadMyBusiness();showApp();}catch(e){alert("اکاؤنٹ لوڈ نہیں ہوا: "+e.message)}});
+async function loadMyBusiness(){myBusiness=null;for(const col of ["shops","companies"]){const q=await getDocs(query(collection(db,col),where("ownerUid","==",currentUser.uid)));if(!q.empty){myBusiness={...q.docs[0].data(),id:q.docs[0].id,businessType:col==="shops"?"shop":"company"};break;}}}
+async function loadAccount(){if(!currentUser)return;$("profileInfo").innerHTML=`<p>نام: ${safe(userProfile.name)}</p><p>ای میل: ${safe(currentUser.email)}</p><p>اکاؤنٹ: ${safe(userProfile.role)}</p>`;const isBusiness=["shop","company"].includes(userProfile.role);$("businessForm").classList.toggle("hidden",!isBusiness||!!myBusiness);$("productForm").classList.toggle("hidden",!myBusiness);$("myProductsBox").classList.toggle("hidden",!myBusiness);$("postForm").classList.toggle("hidden",!myBusiness);if(myBusiness){await loadMyProducts();await loadMyOrders();}}
+window.createBusiness=async()=>{try{if(!["shop","company"].includes(userProfile.role))throw Error("صرف دکان یا کمپنی اکاؤنٹ کاروبار بنا سکتا ہے۔");if(myBusiness)throw Error("کاروبار پہلے سے موجود ہے۔");const data={name:$("bizName").value.trim(),phone:$("bizPhone").value.trim(),whatsapp:$("bizWhatsApp").value.trim(),address:$("bizAddress").value.trim(),category:$("bizCategory").value.trim(),ownerUid:currentUser.uid,ownerType:userProfile.role,createdAt:serverTimestamp()};if(!data.name||!data.phone||!data.address)throw Error("نام، فون اور پتہ ضروری ہیں۔");const col=userProfile.role==="shop"?"shops":"companies";const ref=await addDoc(collection(db,col),data);myBusiness={...data,id:ref.id,businessType:userProfile.role};say("bizMessage","کاروبار محفوظ ہوگیا۔");await loadAccount();}catch(e){say("bizMessage",e.message)}};
+async function uploadImage(file){if(!file)return "";if(!file.type.startsWith("image/"))throw Error("صرف تصویر منتخب کریں۔");if(file.size>5*1024*1024)throw Error("تصویر 5MB سے کم ہونی چاہیے۔");const form=new FormData();form.append("file",file);form.append("upload_preset",UPLOAD_PRESET);const res=await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`,{method:"POST",body:form});const data=await res.json();if(!res.ok)throw Error(data.error?.message||"تصویر اپلوڈ نہیں ہوئی۔");return data.secure_url;}
+window.addProduct=async()=>{try{if(!myBusiness)throw Error("پہلے کاروبار بنائیں۔");const name=$("prodName").value.trim();const price=Number($("prodPrice").value);const discount=$("prodDiscount").value===""?0:Number($("prodDiscount").value);if(!name||!Number.isFinite(price)||price<=0)throw Error("پروڈکٹ کا نام اور درست قیمت درج کریں۔");if(!Number.isFinite(discount)||discount<0||discount>=price)throw Error("ڈسکاؤنٹ درست درج کریں۔");say("prodMessage","تصویر اپلوڈ ہو رہی ہے...");const image=await uploadImage($("prodImage").files[0]);await addDoc(collection(db,"products"),{name,price,discount,brand:$("prodBrand").value.trim(),desc:$("prodDesc").value.trim(),image,shopId:myBusiness.id,businessId:myBusiness.id,businessType:myBusiness.businessType,shopName:myBusiness.name,businessWhatsApp:myBusiness.whatsapp||"",ownerUid:currentUser.uid,active:true,createdAt:serverTimestamp()});say("prodMessage","پروڈکٹ شامل ہوگئی۔");["prodName","prodBrand","prodPrice","prodDiscount","prodDesc","prodImage"].forEach(id=>$(id).value="");await loadMyProducts();await loadProducts();}catch(e){say("prodMessage",e.message)}};
+async function loadProducts(){try{const snap=await getDocs(query(collection(db,"products"),where("active","==",true)));allProducts=snap.docs.map(d=>({id:d.id,...d.data()}));renderProducts();}catch(e){$("homeProducts").textContent="پروڈکٹس لوڈ نہیں ہوئیں: "+e.message}}
+window.renderProducts=()=>{const term=$("searchInput")?.value.toLowerCase()||"";const list=allProducts.filter(p=>((p.name||"").toLowerCase().includes(term)||(p.brand||"").toLowerCase().includes(term))&&(!currentCat||(p.name+" "+(p.desc||"")).includes(currentCat)));$("homeProducts").innerHTML=list.map(productHTML).join("")||"<p>ابھی کوئی پروڈکٹ موجود نہیں۔</p>";};
+function productHTML(p){const finalPrice=Math.max(0,Number(p.price||0)-Number(p.discount||0));return `<div class="product">${p.image?`<img src="${safe(p.image)}" alt="">`:""}<span class="badge">${p.discount?"🔥 ڈسکاؤنٹ":"✨ نیا"}</span><h3>${safe(p.name)}</h3><p class="muted">${safe(p.brand||"")}</p><p><span class="price">Rs ${finalPrice}</span> ${p.discount?`<span class="old-price">Rs ${safe(p.price)}</span>`:""}</p><p class="muted">🏪 ${safe(p.shopName||"")}</p><div class="actions"><button onclick="placeOrder('${p.id}')">🛒 آرڈر</button><button onclick="startChat('${p.ownerUid}','${safe(p.shopName||"کاروبار")}')">💬 چیٹ</button></div></div>`;}
+async function loadMyProducts(){const q=await getDocs(query(collection(db,"products"),where("ownerUid","==",currentUser.uid)));const items=q.docs.map(d=>({id:d.id,...d.data()}));$("myProducts").innerHTML=items.map(p=>`<div class="product"><h3>${safe(p.name)}</h3><p>قیمت: Rs ${safe(p.price)}</p><button onclick="changePrice('${p.id}',${Number(p.price)})">قیمت تبدیل کریں</button></div>`).join("")||"ابھی پروڈکٹ نہیں۔";}
+window.changePrice=async(id,old)=>{const value=prompt("نئی قیمت درج کریں",old);if(value===null)return;const price=Number(value);if(!Number.isFinite(price)||price<=0)return alert("درست قیمت درج کریں۔");try{await updateDoc(doc(db,"products",id),{price});alert("قیمت تبدیل ہوگئی۔");await loadMyProducts();await loadProducts();}catch(e){alert("قیمت تبدیل نہیں ہوئی: "+e.message)}};
+window.placeOrder=async(id)=>{try{if(!currentUser)throw Error("آرڈر کے لیے لاگ اِن کریں۔");if(userProfile.role!=="customer")throw Error("آرڈر صرف کسٹمر اکاؤنٹ سے کیا جا سکتا ہے۔");const p=allProducts.find(x=>x.id===id);if(!p)throw Error("پروڈکٹ نہیں ملی۔");const qty=Number(prompt("کتنی مقدار چاہیے؟","1"));if(!Number.isInteger(qty)||qty<1)throw Error("درست مقدار درج کریں۔");const phone=prompt("اپنا فون نمبر درج کریں");if(!phone)throw Error("فون نمبر ضروری ہے۔");const price=Math.max(0,Number(p.price)-Number(p.discount||0));await addDoc(collection(db,"orders"),{productId:p.id,productName:p.name,price,qty,total:price*qty,shopId:p.businessId||p.shopId,shopName:p.shopName,shopOwnerUid:p.ownerUid,buyerUid:currentUser.uid,buyerEmail:currentUser.email,phone,status:"pending",createdAt:serverTimestamp()});alert("آپ کا آرڈر بھیج دیا گیا۔");if(p.businessWhatsApp){const digits=String(p.businessWhatsApp).replace(/\D/g,"");if(digits)window.open("https://wa.me/"+digits+"?text="+encodeURIComponent("میں نے WE MARKET پر "+p.name+" کا آرڈر دیا ہے۔"),"_blank");}}catch(e){alert(e.message)}};
+async function loadMyOrders(){const buyer=await getDocs(query(collection(db,"orders"),where("buyerUid","==",currentUser.uid)));const seller=await getDocs(query(collection(db,"orders"),where("shopOwnerUid","==",currentUser.uid)));const docs=[...buyer.docs,...seller.docs];$("myOrders").innerHTML=docs.map(d=>{const o=d.data();return `<div class="product"><b>${safe(o.productName)}</b><p>مقدار: ${safe(o.qty)} | کل: Rs ${safe(o.total)}</p><p>حالت: ${safe(o.status)}</p>${o.shopOwnerUid===currentUser.uid?`<button onclick="completeOrder('${d.id}')">مکمل کریں</button>`:""}</div>`;}).join("")||"ابھی کوئی آرڈر نہیں۔";}
+window.completeOrder=async id=>{try{await updateDoc(doc(db,"orders",id),{status:"completed"});await loadMyOrders();}catch(e){alert("آرڈر اپڈیٹ نہیں ہوا: "+e.message)}};
+async function loadBusinesses(){const [shops,companies]=await Promise.all([getDocs(collection(db,"shops")),getDocs(collection(db,"companies"))]);allBusinesses=[...shops.docs.map(d=>({...d.data(),id:d.id,type:"shop"})),...companies.docs.map(d=>({...d.data(),id:d.id,type:"company"}))];$("businessList").innerHTML=allBusinesses.map(b=>`<div class="product"><h3>${safe(b.name)}</h3><p>${safe(b.category||"")}</p><p>${safe(b.address||"")}</p><button onclick="openBusiness('${b.id}','${b.type}')">کاروبار دیکھیں</button></div>`).join("")||"ابھی کوئی کاروبار نہیں۔";}
+window.openBusiness=async(id,type)=>{const b=allBusinesses.find(x=>x.id===id&&x.type===type);if(!b)return;const q=await getDocs(query(collection(db,"products"),where("businessId","==",id),where("active","==",true)));const items=q.docs.map(d=>({id:d.id,...d.data()}));$("businessDetail").classList.remove("hidden");$("businessDetail").innerHTML=`<h2>${safe(b.name)}</h2><p>${safe(b.address)}</p><div class="grid">${items.map(productHTML).join("")||"ابھی کوئی پروڈکٹ نہیں۔"}</div>`;$("businessDetail").scrollIntoView({behavior:"smooth"});};
+window.addPost=async()=>{try{if(!myBusiness)throw Error("پہلے کاروبار بنائیں۔");const title=$("postTitle").value.trim();const description=$("postDesc").value.trim();const type=$("postType").value;if(!title||!description)throw Error("عنوان اور تفصیل ضروری ہیں۔");say("postMessage","محفوظ ہو رہا ہے...");const image=await uploadImage($("postImage").files[0]);await addDoc(collection(db,"posts"),{title,description,type,image,ownerUid:currentUser.uid,businessId:myBusiness.id,businessType:myBusiness.businessType,businessName:myBusiness.name,createdAt:serverTimestamp()});say("postMessage","خبر شائع ہوگئی۔");await loadPosts();}catch(e){say("postMessage",e.message)}};
+async function loadPosts(){try{const snap=await getDocs(collection(db,"posts"));const posts=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));$("postsList").innerHTML=posts.map(p=>`<div class="panel" style="display:flex;gap:12px"><div style="flex:1">${p.image?`<img src="${safe(p.image)}" style="width:90px;height:90px;object-fit:cover;border-radius:10px">`:""}</div><div style="flex:3"><h3>${safe(p.title)}</h3><p>${safe(p.description)}</p><p class="muted">${safe(p.businessName||"")}</p><b>${({up:"قیمت میں اضافہ",down:"قیمت میں کمی",same:"قیمت برقرار",new:"نئی خبر"})[p.type]||"خبر"}</b></div></div>`).join("")||"ابھی کوئی خبر نہیں۔";}catch(e){$("postsList").textContent="خبریں لوڈ نہیں ہوئیں: "+e.message}};
+window.startChat=async(ownerUid,ownerName)=>{try{if(!currentUser){alert("پہلے لاگ اِن کریں، پھر چیٹ کر سکتے ہیں۔");showAuth();return;}if(ownerUid===currentUser.uid){alert("اپنے آپ کو پیغام نہیں بھیج سکتے۔");return;}const members=[currentUser.uid,ownerUid].sort();const ref=await addDoc(collection(db,"chats"),{members,memberNames:{[currentUser.uid]:userProfile.name||currentUser.email,[ownerUid]:ownerName},lastMessage:"",updatedAt:serverTimestamp()});activeChat=ref.id;$("chatPage").classList.remove("hidden");if(unsubscribeChat)unsubscribeChat();unsubscribeChat=onSnapshot(query(collection(db,"chats",activeChat,"messages"),orderBy("createdAt")),s=>{$("chatMessages").innerHTML=s.docs.map(d=>{const m=d.data();return `<div class="msg ${m.senderUid===currentUser.uid?"mine":""}">${safe(m.text)}</div>`;}).join("");$("chatMessages").scrollTop=$("chatMessages").scrollHeight;},e=>alert("چیٹ لوڈ نہیں ہوئی: "+e.message));}catch(e){alert("چیٹ شروع نہیں ہوئی: "+e.message)}};
+window.sendMessage=async()=>{try{const text=$("chatText").value.trim();if(!text||!activeChat)return;await addDoc(collection(db,"chats",activeChat,"messages"),{senderUid:currentUser.uid,text,image:"",createdAt:serverTimestamp()});await updateDoc(doc(db,"chats",activeChat),{lastMessage:text,updatedAt:serverTimestamp()});$("chatText").value="";}catch(e){alert("پیغام نہیں بھیجا گیا: "+e.message)}};
 </script>
 </body>
 </html>
